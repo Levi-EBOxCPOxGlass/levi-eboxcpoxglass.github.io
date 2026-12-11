@@ -1,79 +1,163 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#212124">
-  <title>分享連結</title>
-  <style>
-    * { box-sizing: border-box }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #f5f3ee; color: #242324; font-family: system-ui, sans-serif }
-    main { width: min(100%, 29rem); padding: 1.8rem; background: #fffdf7; border: 1px solid #dcd6ca; border-top: .3rem solid #a67b36; border-radius: .6rem }
-    h1 { margin: 0 0 .6rem; font-size: 1.45rem }
-    p { margin: 0; line-height: 1.6; color: #514d46 }
-  </style>
+  <meta name="description" content="可旋轉的 CPO 封裝模型、EBO 擴束實驗與矽光子產業供應鏈。">
+  <title>光進封裝 · CPO × EBO 互動圖解</title>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="site-b16e23d2c8ca.css">
+  <script defer src="site-adf9de2867a7.js"></script>
 </head>
 <body>
-  <main>
-    <h1>請使用完整分享連結</h1>
-    <p id="state" role="status">從原分享訊息開啟整條連結，即可進入網站。</p>
+  <header class="top">
+    <a href="#top" class="brand" aria-label="光進封裝首頁"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>光進封裝<small>PHOTONIC SYSTEMS</small></span></a>
+    <nav aria-label="內容導覽"><a href="#map">實機導覽</a><a href="#system">CPO 解剖</a><a href="#tgv">玻璃與 TGV</a><a href="#ebo">EBO 實驗</a><a href="#scale">五個 Scale</a><a href="#industry">供應鏈</a><a href="#market">市場</a></nav>
+    <a class="top-source" href="#sources">資料來源</a>
+  </header>
+  <main id="top">
+    <section class="intro wrap" aria-labelledby="headline">
+      <div class="intro-lead"><p class="eyebrow"><span></span> BROADCOM BAILLY · 51.2 Tb/s</p><h1 id="headline">跟著一筆資料<br><span>走出 CPO 交換器</span></h1>
+        <p>從 Tomahawk 5 交換晶片選出一個 400G 埠，跟著電訊號穿過封裝、變成四個波長的光，最後在另一座機櫃還原成資料。</p>
+        <a class="primary" href="#map">進入實機導覽</a><a class="secondary" href="#scale">比較五個擴展層級</a>
+      </div>
+      <div class="hero-case" aria-label="交換器公開規格">
+        <div class="case-device" aria-hidden="true"><div class="device-roof"></div><div class="device-front"><div class="device-vents"></div><div class="device-ports"></div></div></div>
+        <div class="device-stats"><span><strong>8 × 6.4T</strong>矽光子引擎</span><span><strong>128 × 400G</strong>FR4 光埠</span><span><strong>4RU</strong>空冷機箱</span></div>
+      </div>
+    </section>
+
+    <section id="map" class="wrap section intro-map" aria-labelledby="map-title">
+      <div class="section-head tour-heading"><div><p class="eyebrow">PACKET JOURNEY</p><h2 id="map-title">鏡頭跟著同一筆資料走</h2></div><p>捲到導覽就會播放。點圖上的 TGV、玻璃或 EBO 可停在剖面，也可以用下方步驟跳轉。</p></div>
+      <div class="tour surface" id="packetTour" aria-label="Bailly 封包導覽">
+        <div class="tour-tools"><div id="tourPosition" class="tour-position"></div><div class="tour-controls">
+          <button id="tourRestart" type="button">回到開頭</button><button id="tourPrevious" type="button">上一步</button>
+          <button id="tourToggle" class="primary" type="button" aria-pressed="false">播放導覽</button><button id="tourNext" type="button">下一步</button>
+        </div></div>
+        <input id="tourProgress" class="tour-progress" type="range" min="0" value="0" max="1" aria-label="導覽時間軸，可拖曳或使用方向鍵">
+        <div class="tour-stage"><div id="tourArtwork" class="tour-artwork"><div class="scene-indicator"><span class="scene-dot"></span><span id="signalState">電訊號</span></div></div><div id="tourExplanation" class="tour-copy" aria-live="polite"></div></div>
+        <div class="diagram-key tour-key"><span class="legend-item electric-key">電訊號</span><span class="legend-item light-key">資料光</span><span class="legend-item laser-key">雷射供光</span><span class="legend-item option-key">選配示意</span></div>
+        <div id="tourSteps" class="tour-steps" role="group" aria-label="跳到任一步驟"></div>
+      </div>
+      <p class="tour-evidence">Bailly 公開規格包含 BFC、面板雙工 LC 與外置雷射。圖中晶片剖面是教學重繪，玻璃 TGV 和機櫃配線的 EBO 為獨立構型示例。<span id="tourRefs"></span></p>
+    </section>
+
+    <section id="system" class="wrap system" aria-labelledby="system-title">
+      <div class="section-head compact"><div><p class="eyebrow">CPO PACKAGE</p><h2 id="system-title">拆開 CPO 封裝</h2></div><p>拖曳 3D 示意模型，或直接點選元件，檢查 TX、RX 和外置雷射各自連到哪裡。</p></div>
+      <div class="workbench">
+        <div class="viewport">
+          <div class="view-top"><span class="view-badge"><i></i> CPO 封裝模型</span><div class="view-tools"><button id="explode" aria-pressed="false">拆解封裝</button><button id="resetView">重設視角</button></div></div>
+          <canvas id="packageModel" tabindex="0" role="img" aria-label="可旋轉的 CPO 封裝示意圖。方向鍵旋轉，元件列表可選取零件。"></canvas>
+          <div id="modelTags" class="model-tags"></div>
+          <div class="view-bottom"><span><i class="swatch electric"></i>電訊號</span><span><i class="swatch optical"></i>資料光</span><span><i class="swatch laser"></i>雷射供光</span></div>
+          <span class="model-note">概念示意 · 非比例繪製</span>
+        </div>
+        <aside class="inspector" aria-label="光路步驟">
+          <div class="inspector-head"><p class="eyebrow">SIGNAL TRACE</p><h3>追蹤訊號</h3><div class="segments" id="pathModes" role="group" aria-label="選擇訊號方向"><button data-mode="tx" aria-pressed="true">傳送 TX</button><button data-mode="rx" aria-pressed="false">接收 RX</button><button data-mode="laser" aria-pressed="false">供光 CW</button></div></div>
+          <div id="signalSteps" class="signal-steps" role="group" aria-label="元件步驟"></div>
+        </aside>
+      </div>
+      <div class="detail" id="componentDetail" aria-live="polite"></div>
+      <div id="engineNotes" class="technical-grid"></div>
+      <div class="subhead"><h3>同一座封裝，四種工程視角</h3><p>切換電、光、熱或測試，看工程師在哪裡量測、要控制什麼。</p></div>
+      <div id="cpoEngineering" class="schematic-panel surface"></div>
+    </section>
+
+    <section id="glass" class="wrap section" aria-labelledby="glass-title">
+      <div class="section-head"><div><p class="eyebrow">MATERIALS &amp; COUPLING</p><h2 id="glass-title">玻璃在 CPO 裡做什麼？</h2></div><p>沿著圖切換三種玻璃用途，分清楚光學件、玻璃波導與帶金屬導通孔的封裝基板。</p></div>
+      <div class="diagram-card surface">
+        <div class="diagram-toolbar"><div class="segments" id="glassModes" role="group" aria-label="玻璃技術用途"></div></div>
+        <div id="glassDiagram" class="engineering-diagram"></div>
+        <div id="glassDetail" class="diagram-information" aria-live="polite"></div>
+      </div>
+      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>TGV 是穿過玻璃的導電通孔。點選製程步驟，看孔壁、銅和 RDL 怎麼依序成形。</p></div>
+      <div id="tgvLab" class="schematic-panel surface"></div>
+      <div class="subhead"><h3>看光怎麼離開晶片</h3><p>換一種耦合方式，光路、光纖方向與裝配工序也會改變。</p></div>
+      <div class="diagram-card surface">
+        <div class="diagram-toolbar"><div class="segments" id="couplingModes" role="group" aria-label="選擇晶片耦合方式"></div></div>
+        <div id="couplingDiagram" class="engineering-diagram"></div>
+        <div id="couplingDetail" class="diagram-information" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="ebo" class="wrap section" aria-labelledby="ebo-title">
+      <div class="section-head" id="ebo-why"><div><p class="eyebrow">EXPANDED BEAM OPTICS</p><h2 id="ebo-title">為什麼需要 EBO？</h2></div><p>大量插接光纖時，一粒灰塵就可能讓人重新檢查、清潔和插接。把接合面的光束放大，可以降低同一粒灰塵遮掉的功率比例。</p></div>
+      <div id="eboWhy" class="schematic-panel surface"></div>
+      <div class="subhead"><h3>哪些國際廠商已經開始採用？</h3></div>
+      <div id="eboAdoption" class="adoption-grid"></div>
+      <div class="subhead"><h3>光怎麼跨過接合面？</h3><p>先看折返式插芯的剖面，再用下方實驗調整灰塵、偏移與傾角。</p></div>
+      <div class="diagram-card surface ebo-cutaway">
+        <div class="diagram-toolbar"><h3>折返式插芯剖面</h3><div class="segments" id="cutawayModes" role="group" aria-label="接頭接合狀態"></div></div>
+        <div id="cutawayDiagram" class="engineering-diagram"></div>
+        <div id="cutawayDetail" class="diagram-information" aria-live="polite"></div>
+      </div>
+      <div class="lab-panel" id="ebo-bench">
+        <div class="bench"><div class="bench-head"><span id="benchTitle">接合面剖面</span><div class="segments" id="beamModes" role="group" aria-label="接頭種類"><button data-beam="ebo" aria-pressed="true">EBO 擴束</button><button data-beam="pc" aria-pressed="false">物理接觸</button></div></div>
+          <canvas id="beamCanvas" role="img" aria-label="接頭剖面與光束示意。"></canvas>
+          <div class="bench-foot"><span id="beamCaption"></span></div>
+        </div>
+        <div class="bench-controls">
+          <div class="bench-kpi"><div><span>模型附加損失</span><output id="lossValue">0.00 <small>dB</small></output></div><div><span>模型透過功率</span><output id="powerValue">100.0<small>%</small></output></div></div>
+          <div class="preset" role="group" aria-label="實驗情境"><button data-preset="clean" aria-pressed="true">乾淨</button><button data-preset="dust" aria-pressed="false">落塵</button><button data-preset="shift" aria-pressed="false">偏心</button><button data-preset="tilt" aria-pressed="false">傾斜</button></div>
+          <label>灰塵直徑 <output id="dustOut"></output><input id="dust" type="range" min="0" max="32" step="0.5" value="0"></label>
+          <label>橫向偏移 <output id="offsetOut"></output><input id="offset" type="range" min="0" max="22" step="0.2" value="0"></label>
+          <label>相對傾角 <output id="tiltOut"></output><input id="tilt" type="range" min="0" max="1.05" step="0.01" value="0"></label>
+          <label>擴束光斑直徑（MFD） <output id="mfdOut"></output><input id="mfd" type="range" min="30" max="160" step="2" value="80"></label>
+        </div>
+      </div>
+      <div class="comparison" id="beamCompare" aria-label="接頭附加損失並列比較"></div>
+      <div id="eboNotes" class="technical-grid"></div>
+    </section>
+
+    <section id="architecture" class="wrap section" aria-labelledby="architecture-title">
+      <div class="section-head"><div><p class="eyebrow">SYSTEM ARCHITECTURE</p><h2 id="architecture-title">光引擎放在哪裡？</h2></div><p>切換架構，看電路走多遠，光纖從哪裡開始，以及工程取捨如何改變。</p></div>
+      <div class="surface arch-surface">
+        <div id="archModes" class="segments" role="group" aria-label="光引擎架構"></div>
+        <div id="archDiagram" class="arch-diagram" aria-hidden="true"></div>
+        <div id="archDetail" class="arch-detail" aria-live="polite"></div>
+      </div>
+      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>同樣是「擴展」，晶粒、加速器、機櫃、園區和衛星要連的是不同端點。選一層，看適合的傳輸方式。</p></div>
+      <div id="scaleAtlas" class="schematic-panel surface"></div>
+    </section>
+
+    <section id="industry" class="wrap section" aria-labelledby="industry-title">
+      <div class="section-head"><div><p class="eyebrow">MANUFACTURING &amp; SUPPLY CHAIN</p><h2 id="industry-title">從元件到量產。</h2></div><p>沿著交付流程，看每一站做什麼、怎麼驗證、以及公開資料能確認哪些合作。</p></div>
+      <div id="chainTabs" class="chain-tabs" role="group" aria-label="供應鏈環節"></div>
+      <div id="chainDetail" class="surface chain-detail" aria-live="polite"></div>
+      <div id="industryNotes" class="technical-grid"></div>
+      <div class="subhead"><h3>全球與台灣玩家</h3><p>依角色篩選。公開案例欄標示已揭露的產品、合作或技術階段。</p></div>
+      <div class="surface player-panel">
+        <div id="playerFilters" class="segments" role="group" aria-label="按產業角色篩選"></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表"><table class="player-table"><thead><tr><th scope="col">玩家</th><th scope="col">供應環節</th><th scope="col">公開案例與可驗證進展</th><th scope="col">階段</th></tr></thead><tbody id="playerRows"></tbody></table></div>
+      </div>
+      <article id="gseoCase" class="surface case-study"></article>
+    </section>
+    <section id="market" class="wrap section" aria-labelledby="market-title">
+      <div class="section-head"><div><p class="eyebrow">MARKET OUTLOOK</p><h2 id="market-title">市場到底有多大？</h2></div><p>切換 CPO 光引擎、CPO／NPO 合計和 EBO，對照年度、幣別、預估來源與採用假設。</p></div>
+      <div id="marketOverview" class="market-overview"></div>
+      <div class="surface market-panel">
+        <div class="diagram-toolbar"><div id="marketModes" class="segments" role="group" aria-label="選擇市場口徑"></div></div>
+        <div id="marketView" aria-live="polite"></div>
+      </div>
+      <div id="marketDrivers" class="topic-grid"></div>
+    </section>
+    <section id="sources" class="wrap section sources" aria-labelledby="sources-title">
+      <div class="section-head"><div><p class="eyebrow">REFERENCES</p><h2 id="sources-title">資料來源與術語</h2></div><p>技術與市場資料以繁體中文整理，連結保留英文原文與台灣公開報導。</p></div>
+      <div id="sourceList" class="source-list"></div>
+      <div id="glossary" class="glossary"></div>
+    </section>
   </main>
-  <script>
-  (() => {
-    "use strict";
-    const state = document.getElementById("state");
-    const storageKey = "private-page-access-v1";
-    function getSavedKey() {
-      try { return sessionStorage.getItem(storageKey); }
-      catch { return null; }
-    }
-    async function openSite() {
-      const fragment = location.hash.slice(1);
-      const params = new URLSearchParams(fragment);
-      const sharedKey = params.get("key");
-      const secret = sharedKey ?? getSavedKey();
-      const section = sharedKey === null ? fragment : (params.get("section") ?? "");
-      if (!secret || !/^[A-Za-z0-9_-]{43}$/.test(secret)) return;
-      if (!globalThis.crypto?.subtle) {
-        state.textContent = "請在支援 HTTPS 加密功能的瀏覽器開啟分享連結。";
-        return;
-      }
-      state.textContent = "正在開啟網站…";
-      let payload;
-      try {
-        const response = await fetch("./page.enc", { credentials: "omit", cache: "no-store" });
-        if (!response.ok) throw new Error("Download failed");
-        payload = await response.arrayBuffer();
-      } catch {
-        state.textContent = "現在無法載入網站，請稍後重新整理。";
-        return;
-      }
-      let html;
-      try {
-        const raw = Uint8Array.from(atob(secret.replaceAll("-", "+").replaceAll("_", "/") + "="), letter => letter.charCodeAt(0));
-        const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-        const content = await crypto.subtle.decrypt({ name: "AES-GCM", iv: payload.slice(0, 12) }, key, payload.slice(12));
-        html = new TextDecoder("utf-8", { fatal: true }).decode(content);
-      } catch {
-        state.textContent = "這條分享連結無法解鎖網站，請核對連結或向分享者索取新的連結。";
-        return;
-      }
-      const anchor = /^[A-Za-z][A-Za-z0-9_-]*$/.test(section) ? section : "";
-      try {
-        sessionStorage.setItem(storageKey, secret);
-        if (sharedKey !== null) history.replaceState(null, "", location.pathname + location.search + (anchor ? "#" + anchor : ""));
-      } catch {
-        // The original link can still open the site when the browser disables storage.
-      }
-      document.open();
-      document.write(html);
-      document.close();
-      if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
-    }
-    openSite();
-  })();
-  </script>
+  <footer><div class="wrap"><span>光進封裝 · CPO × EBO</span><a href="#top">回到頁首</a></div></footer>
 </body>
 </html>
