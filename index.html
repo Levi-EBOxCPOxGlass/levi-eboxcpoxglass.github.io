@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-90d94093dd9a.css">
-  <script defer src="site-781034a0849a.js"></script>
+  <link rel="stylesheet" href="site-db008733fd54.css">
+  <script defer src="site-f679b5a84101.js"></script>
 </head>
 <body>
   <header class="top">
@@ -46,8 +46,8 @@
           <button id="tourToggle" class="primary" type="button" aria-pressed="false">播放導覽</button><button id="tourNext" type="button">下一步</button>
         </div></div>
         <input id="tourProgress" class="tour-progress" type="range" min="0" value="0" max="1" aria-label="導覽時間軸，可拖曳或使用方向鍵">
-        <div class="tour-stage"><div id="tourArtwork" class="tour-artwork"><div class="scene-indicator"><span class="scene-dot"></span><span id="signalState">電訊號</span></div></div><div id="tourExplanation" class="tour-copy" aria-live="polite"></div></div>
-        <div class="diagram-key tour-key"><span class="legend-item electric-key">電訊號</span><span class="legend-item light-key">資料光</span><span class="legend-item laser-key">雷射供光</span><span class="legend-item option-key">選配示意</span></div>
+        <div class="tour-stage"><div id="tourArtwork" class="tour-artwork"><span id="dataMarker" class="packet-marker" aria-hidden="true"></span></div><div id="tourExplanation" class="tour-copy" aria-live="polite"></div></div>
+        <div class="diagram-key tour-key"><span class="scene-indicator">目前訊號<span class="scene-dot" aria-hidden="true"></span><strong id="signalState">電訊號</strong></span><span class="legend-item electric-key">電訊號</span><span class="legend-item light-key">資料光</span><span class="legend-item laser-key">雷射供光</span><span class="legend-item option-key">選配示意</span></div>
         <div id="tourSteps" class="tour-steps" role="group" aria-label="跳到任一步驟"></div>
       </div>
       <p class="tour-evidence">Bailly 公開規格包含 BFC、面板雙工 LC 與外置雷射。圖中晶片剖面是教學重繪，玻璃 TGV 和機櫃配線的 EBO 為獨立構型示例。<span id="tourRefs"></span></p>
