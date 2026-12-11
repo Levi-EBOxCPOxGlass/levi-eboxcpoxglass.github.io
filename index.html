@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#212124">
+  <title>分享連結</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: #f5f3ee; color: #242324; font-family: system-ui, sans-serif }
+    main { width: min(100%, 29rem); padding: 1.8rem; background: #fffdf7; border: 1px solid #dcd6ca; border-top: .3rem solid #a67b36; border-radius: .6rem }
+    h1 { margin: 0 0 .6rem; font-size: 1.45rem }
+    p { margin: 0; line-height: 1.6; color: #514d46 }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>請使用完整分享連結</h1>
+    <p id="state" role="status">從原分享訊息開啟整條連結，即可進入網站。</p>
+  </main>
+  <script>
+  (() => {
+    "use strict";
+    const state = document.getElementById("state");
+    const storageKey = "private-page-access-v1";
+    function getSavedKey() {
+      try { return sessionStorage.getItem(storageKey); }
+      catch { return null; }
+    }
+    async function openSite() {
+      const fragment = location.hash.slice(1);
+      const params = new URLSearchParams(fragment);
+      const sharedKey = params.get("key");
+      const secret = sharedKey ?? getSavedKey();
+      const section = sharedKey === null ? fragment : (params.get("section") ?? "");
+      if (!secret || !/^[A-Za-z0-9_-]{43}$/.test(secret)) return;
+      if (!globalThis.crypto?.subtle) {
+        state.textContent = "請在支援 HTTPS 加密功能的瀏覽器開啟分享連結。";
+        return;
+      }
+      state.textContent = "正在開啟網站…";
+      let payload;
+      try {
+        const response = await fetch("./page.enc", { credentials: "omit", cache: "no-store" });
+        if (!response.ok) throw new Error("Download failed");
+        payload = await response.arrayBuffer();
+      } catch {
+        state.textContent = "現在無法載入網站，請稍後重新整理。";
+        return;
+      }
+      let html;
+      try {
+        const raw = Uint8Array.from(atob(secret.replaceAll("-", "+").replaceAll("_", "/") + "="), letter => letter.charCodeAt(0));
+        const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+        const content = await crypto.subtle.decrypt({ name: "AES-GCM", iv: payload.slice(0, 12) }, key, payload.slice(12));
+        html = new TextDecoder("utf-8", { fatal: true }).decode(content);
+      } catch {
+        state.textContent = "這條分享連結無法解鎖網站，請核對連結或向分享者索取新的連結。";
+        return;
+      }
+      const anchor = /^[A-Za-z][A-Za-z0-9_-]*$/.test(section) ? section : "";
+      try {
+        sessionStorage.setItem(storageKey, secret);
+        if (sharedKey !== null) history.replaceState(null, "", location.pathname + location.search + (anchor ? "#" + anchor : ""));
+      } catch {
+        // The original link can still open the site when the browser disables storage.
+      }
+      document.open();
+      document.write(html);
+      document.close();
+      if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView());
+    }
+    openSite();
+  })();
+  </script>
+</body>
+</html>
