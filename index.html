@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-db008733fd54.css">
-  <script defer src="site-f679b5a84101.js"></script>
+  <link rel="stylesheet" href="site-9802f1173d4d.css">
+  <script defer src="site-32db1cf5c4c3.js"></script>
 </head>
 <body>
   <header class="top">
@@ -50,7 +50,7 @@
         <div class="diagram-key tour-key"><span class="scene-indicator">目前訊號<span class="scene-dot" aria-hidden="true"></span><strong id="signalState">電訊號</strong></span><span class="legend-item electric-key">電訊號</span><span class="legend-item light-key">資料光</span><span class="legend-item laser-key">雷射供光</span><span class="legend-item option-key">選配示意</span></div>
         <div id="tourSteps" class="tour-steps" role="group" aria-label="跳到任一步驟"></div>
       </div>
-      <p class="tour-evidence">Bailly 公開規格包含 BFC、面板雙工 LC 與外置雷射。圖中晶片剖面是教學重繪，玻璃 TGV 和機櫃配線的 EBO 為獨立構型示例。<span id="tourRefs"></span></p>
+      <p class="tour-evidence">Bailly 公開規格包含 BFC、面板雙工 LC 光纖接頭與外置雷射。圖中晶片剖面是教學重繪，玻璃 TGV 和機櫃配線的 EBO 為獨立構型示例。<span id="tourRefs"></span></p>
     </section>
 
     <section id="system" class="wrap system" aria-labelledby="system-title">
@@ -72,6 +72,34 @@
       <div id="engineNotes" class="technical-grid"></div>
       <div class="subhead"><h3>同一座封裝，四種工程視角</h3><p>切換電、光、熱或測試，看工程師在哪裡量測、要控制什麼。</p></div>
       <div id="cpoEngineering" class="schematic-panel surface"></div>
+      <div class="optics-notes">
+        <section id="fr4" class="surface optics-note" aria-labelledby="fr4-title">
+          <h3 id="fr4-title">FR4 如何把四個波長合到一芯？</h3>
+          <p>400GBASE-FR4 用波分多工（WDM）把四路各約 100 Gb/s 的資料光合到同一條發射單模纖。每路以 PAM4 的四種光強，在一個符號中編碼 2 位元。對端再把光按波長分開，分別送入光偵測器。<a class="ref" href="#ref-47" aria-label="資料來源 47">[47]</a><a class="ref" href="#ref-48" aria-label="資料來源 48">[48]</a></p>
+          <ul class="wavelengths" aria-label="400GBASE-FR4 四個標稱波長">
+            <li>1271 nm</li><li>1291 nm</li><li>1311 nm</li><li>1331 nm</li>
+          </ul>
+          <dl class="schematic-facts">
+            <div><dt>發射端</dt><dd>以晶片內合波為例，四路分別經調變後，由合波器匯入同一條光波導，再透過光纖陣列單元（FAU）耦合進發射光纖。</dd></div>
+            <div><dt>接收端</dt><dd>解波器分出四路，光偵測器將光強變化轉為電流，再由跨阻放大器（TIA）轉成電壓。</dd></div>
+            <div><dt>鏈路設計</dt><dd>FR4 的標準單模鏈路最遠 2 km。接頭、光纖和耦合介面的損耗都會消耗功率預算，驗收要逐波長看。<a class="ref" href="#ref-47" aria-label="資料來源 47">[47]</a><a class="ref" href="#ref-48" aria-label="資料來源 48">[48]</a></dd></div>
+          </dl>
+          <h4 id="duplex-lc">雙工 LC 光纖接頭</h4>
+          <p>LC 是小型光纖接頭。雙工 LC 把兩芯並排，一芯發射（TX）、一芯接收（RX），安裝時要讓一端的 TX 接到對端的 RX。Bailly 在前面板使用這種接頭。<a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a><a class="ref" href="#ref-47" aria-label="資料來源 47">[47]</a></p>
+          <a class="study-link" href="#glass">看晶片出纖與玻璃耦合</a>
+        </section>
+        <section id="external-laser" class="surface optics-note" aria-labelledby="external-laser-title">
+          <h3 id="external-laser-title">外置雷射如何供光？</h3>
+          <p>外置雷射光源（ELS）先產生穩定的連續光（CW），經獨立的供光光纖送進光引擎。光子晶片（PIC）的調變器再依驅動電訊號改變光強，將資料送進發射光纖。<a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a><a class="ref" href="#ref-4" aria-label="資料來源 4">[4]</a></p>
+          <dl class="schematic-facts">
+            <div><dt>供光路徑</dt><dd>外置雷射 → 供光光纖 → PIC 調變器。資料光從調變器流向合波器，最後由面板 LC 光纖接頭送出。</dd></div>
+            <div><dt>為何外置</dt><dd>把雷射移離高熱密度的交換晶片和光引擎，便於單獨管理溫度。面板可更換的設計也讓維修人員能從機箱前方取出雷射模組。</dd></div>
+            <div><dt>供光預算</dt><dd>供光經光纖、接點、分光或耦合後會衰減。溫度變化與老化後，抵達調變器的功率仍要足夠，波長也要留在光路的通帶內。可插拔模組還要考慮光功率監控與拔插時的光安全。<a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a><a class="ref" href="#ref-4" aria-label="資料來源 4">[4]</a></dd></div>
+          </dl>
+          <h4>規格與實機</h4>
+          <p>OIF 的 ELSFP 2.0 是一種面板可插拔式外置雷射模組的規格。Broadcom 公開的 Bailly 採用前面板可更換的雷射光源，供光端與面向網路的雙工 LC 資料埠各走獨立光路。<a class="ref" href="#ref-4" aria-label="資料來源 4">[4]</a><a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a><a class="ref" href="#ref-39" aria-label="資料來源 39">[39]</a></p>
+        </section>
+      </div>
     </section>
 
     <section id="glass" class="wrap section" aria-labelledby="glass-title">
@@ -81,8 +109,34 @@
         <div id="glassDiagram" class="engineering-diagram"></div>
         <div id="glassDetail" class="diagram-information" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>TGV 是穿過玻璃的導電通孔。點選製程步驟，看孔壁、銅和 RDL 怎麼依序成形。</p></div>
+      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。點選製程步驟，看孔形如何影響鍍銅和良率，以及銅與重佈線（RDL）如何接在一起。</p></div>
       <div id="tgvLab" class="schematic-panel surface"></div>
+      <div class="optics-notes tgv-notes">
+        <section class="surface optics-note" aria-labelledby="tgv-placement-title">
+          <h4 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h4>
+          <dl class="schematic-facts">
+            <div><dt>暫時玻璃載具</dt><dd>在製程中托住面板，之後移除。這個用途只需要機械支撐，通常無須通孔。</dd></div>
+            <div><dt>玻璃核心載板</dt><dd>玻璃保留在封裝內，金屬化 TGV 銜接上下層佈線，依設計傳送電源、接地或訊號。</dd></div>
+            <div><dt>玻璃中介層</dt><dd>位於晶片與載板之間，提供近端晶片的佈線。光電整合研究曾將金屬 RDL、電性 TGV 和玻璃光波導做在同一片基板。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a><a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></dd></div>
+          </dl>
+        </section>
+        <section class="surface optics-note" aria-labelledby="tgv-yield-title">
+          <h4 id="tgv-yield-title">哪些缺陷會拖累良率？</h4>
+          <dl class="schematic-facts">
+            <div><dt>成孔後</dt><dd>先看孔口尺寸與孔距，再抽查孔內最窄處、側壁和微裂紋。表面 AOI 可快速篩查孔口與表面，孔內輪廓則需要深度量測。</dd></div>
+            <div><dt>金屬化後</dt><dd>種子層斷點會讓局部鍍不到銅，孔口先封可能把空洞困在裡面。可用通孔串接量阻值，再依材料與缺陷選 X 光、斷層或抽樣切片。</dd></div>
+            <div><dt>組裝後</dt><dd>銅和玻璃的熱膨脹不同。回焊或熱循環前後要重測導通與阻值，並看界面剝離、銅凸出及玻璃裂紋。<a class="ref" href="#ref-43" aria-label="資料來源 43">[43]</a><a class="ref" href="#ref-44" aria-label="資料來源 44">[44]</a><a class="ref" href="#ref-45" aria-label="資料來源 45">[45]</a></dd></div>
+          </dl>
+        </section>
+        <section class="surface optics-note" aria-labelledby="tgv-optics-title">
+          <h4 id="tgv-optics-title">同一片玻璃，電和光各走哪裡？</h4>
+          <dl class="schematic-facts">
+            <div><dt>電訊號</dt><dd>沿金屬 RDL 與 TGV 走。用於高速電連接時，除了直流導通，還要驗證回流路徑、阻抗連續性和高頻插入損耗。</dd></div>
+            <div><dt>資料光</dt><dd>沿玻璃光波導或光纖走。玻璃內可用離子交換改變局部折射率，形成引導光的波導。其驗收重點是傳播損耗、端面耦合與裝配對位。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
+          </dl>
+          <p>這是光電共基板的研究構型。導覽裡的 Bailly 採用何種基板，現有引用的原廠資料未揭露。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a></p>
+        </section>
+      </div>
       <div class="subhead"><h3>看光怎麼離開晶片</h3><p>換一種耦合方式，光路、光纖方向與裝配工序也會改變。</p></div>
       <div class="diagram-card surface">
         <div class="diagram-toolbar"><div class="segments" id="couplingModes" role="group" aria-label="選擇晶片耦合方式"></div></div>
