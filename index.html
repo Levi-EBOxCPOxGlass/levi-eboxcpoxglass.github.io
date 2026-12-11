@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-9802f1173d4d.css">
-  <script defer src="site-32db1cf5c4c3.js"></script>
+  <link rel="stylesheet" href="site-928e2b43e206.css">
+  <script defer src="site-f625fe95b3c2.js"></script>
 </head>
 <body>
   <header class="top">
@@ -79,6 +79,39 @@
           <ul class="wavelengths" aria-label="400GBASE-FR4 四個標稱波長">
             <li>1271 nm</li><li>1291 nm</li><li>1311 nm</li><li>1331 nm</li>
           </ul>
+          <figure class="signal-demo" aria-labelledby="fr4-demo-label">
+            <svg class="signal-demo-art" viewBox="0 0 480 240" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
+              <title id="fr4-demo-title">FR4 四波合波與解波</title>
+              <desc id="fr4-demo-desc">四條波長從左送入合波器，共用一芯單模光纖，在右端解波器分開。</desc>
+              <rect class="demo-device" x="105" y="62" width="66" height="138" rx="10"/>
+              <rect class="demo-device" x="309" y="62" width="66" height="138" rx="10"/>
+              <rect class="demo-fiber" x="170" y="110" width="140" height="36" rx="18"/>
+              <text x="138" y="44" text-anchor="middle">合波</text>
+              <text x="342" y="44" text-anchor="middle">解波</text>
+              <text x="240" y="94" text-anchor="middle">一芯單模纖</text>
+              <g class="lambda-1271">
+                <path data-signal-route d="M83 84H105C127 84 146 115 172 117H308C334 117 353 84 375 84H403"/>
+                <text x="12" y="90">1271</text><text x="416" y="90">1271</text>
+              </g>
+              <g class="lambda-1291">
+                <path data-signal-route d="M83 114H105C127 114 146 122 172 124H308C334 124 353 114 375 114H403"/>
+                <text x="12" y="120">1291</text><text x="416" y="120">1291</text>
+              </g>
+              <g class="lambda-1311">
+                <path data-signal-route d="M83 144H105C127 144 146 133 172 132H308C334 132 353 144 375 144H403"/>
+                <text x="12" y="150">1311</text><text x="416" y="150">1311</text>
+              </g>
+              <g class="lambda-1331">
+                <path data-signal-route d="M83 174H105C127 174 146 142 172 139H308C334 139 353 174 375 174H403"/>
+                <text x="12" y="180">1331</text><text x="416" y="180">1331</text>
+              </g>
+              <text class="demo-secondary" x="12" y="211">nm</text><text class="demo-secondary" x="416" y="211">nm</text>
+            </svg>
+            <figcaption class="signal-demo-caption">
+              <span id="fr4-demo-label">四個近紅外波長同時在線。顏色用來區分通道。</span>
+              <button class="signal-demo-toggle" type="button" data-demo-label="合波動畫">播放合波動畫</button>
+            </figcaption>
+          </figure>
           <dl class="schematic-facts">
             <div><dt>發射端</dt><dd>以晶片內合波為例，四路分別經調變後，由合波器匯入同一條光波導，再透過光纖陣列單元（FAU）耦合進發射光纖。</dd></div>
             <div><dt>接收端</dt><dd>解波器分出四路，光偵測器將光強變化轉為電流，再由跨阻放大器（TIA）轉成電壓。</dd></div>
@@ -91,6 +124,31 @@
         <section id="external-laser" class="surface optics-note" aria-labelledby="external-laser-title">
           <h3 id="external-laser-title">外置雷射如何供光？</h3>
           <p>外置雷射光源（ELS）先產生穩定的連續光（CW），經獨立的供光光纖送進光引擎。光子晶片（PIC）的調變器再依驅動電訊號改變光強，將資料送進發射光纖。<a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a><a class="ref" href="#ref-4" aria-label="資料來源 4">[4]</a></p>
+          <figure class="signal-demo" aria-labelledby="laser-demo-label">
+            <svg class="signal-demo-art" viewBox="0 0 480 244" role="img" aria-labelledby="laser-demo-title laser-demo-desc">
+              <title id="laser-demo-title">外置雷射與調變器的光電路徑</title>
+              <desc id="laser-demo-desc">金色連續光和紫色電訊號同時進入調變器；調變後，綠色資料光從右邊送出。</desc>
+              <rect class="demo-device" x="18" y="33" width="122" height="62" rx="10"/>
+              <rect class="demo-device" x="18" y="150" width="122" height="62" rx="10"/>
+              <rect class="demo-device demo-photonic" x="236" y="76" width="104" height="94" rx="10"/>
+              <text x="79" y="60" text-anchor="middle">外置雷射</text>
+              <text class="demo-secondary" x="79" y="82" text-anchor="middle">連續光 CW</text>
+              <text x="79" y="177" text-anchor="middle">電子晶片</text>
+              <text class="demo-secondary" x="79" y="199" text-anchor="middle">EIC 驅動</text>
+              <text x="288" y="115" text-anchor="middle">調變器</text>
+              <text class="demo-secondary" x="288" y="140" text-anchor="middle">PIC</text>
+              <g class="demo-cw"><path data-signal-route data-travel="1800" data-pulses="3" d="M140 64H193Q206 64 206 77V91Q206 104 219 104H234"/></g>
+              <g class="demo-electric"><path data-signal-route data-travel="1800" data-delay="250" data-pulses="2" d="M140 181H193Q206 181 206 168V154Q206 141 219 141H234"/></g>
+              <g class="demo-optical">
+                <path data-signal-route data-travel="2200" data-delay="1850" data-pulses="3" d="M341 123H460"/>
+                <text x="400" y="101" text-anchor="middle">資料光</text>
+              </g>
+            </svg>
+            <figcaption class="signal-demo-caption">
+              <span id="laser-demo-label">金色連續光提供光源，紫色電訊號帶入資料，綠色是調變後送出的資料光。</span>
+              <button class="signal-demo-toggle" type="button" data-demo-label="供光動畫">播放供光動畫</button>
+            </figcaption>
+          </figure>
           <dl class="schematic-facts">
             <div><dt>供光路徑</dt><dd>外置雷射 → 供光光纖 → PIC 調變器。資料光從調變器流向合波器，最後由面板 LC 光纖接頭送出。</dd></div>
             <div><dt>為何外置</dt><dd>把雷射移離高熱密度的交換晶片和光引擎，便於單獨管理溫度。面板可更換的設計也讓維修人員能從機箱前方取出雷射模組。</dd></div>
@@ -111,6 +169,41 @@
       </div>
       <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。點選製程步驟，看孔形如何影響鍍銅和良率，以及銅與重佈線（RDL）如何接在一起。</p></div>
       <div id="tgvLab" class="schematic-panel surface"></div>
+      <section id="glass-signal" class="surface optics-note glass-signal" aria-labelledby="glass-signal-title">
+        <h4 id="glass-signal-title">同一片玻璃裡，光和電怎麼走？</h4>
+        <figure class="signal-demo" aria-labelledby="glass-demo-label">
+          <svg class="signal-demo-art" viewBox="0 0 480 310" role="img" aria-labelledby="glass-demo-title glass-demo-desc">
+            <title id="glass-demo-title">玻璃中介層的電性通孔與光波導剖面</title>
+            <desc id="glass-demo-desc">紫色電訊號從 ASIC 經上層重佈線、垂直的鍍銅玻璃通孔和下層重佈線到封裝接點；綠色資料光從右側光纖沿玻璃波導進入光子晶片。</desc>
+            <rect class="demo-device" x="22" y="26" width="114" height="50" rx="9"/>
+            <rect class="demo-device demo-photonic" x="278" y="26" width="124" height="50" rx="9"/>
+            <text x="79" y="57" text-anchor="middle">ASIC</text>
+            <text x="340" y="57" text-anchor="middle">PIC</text>
+            <rect class="demo-glass" x="64" y="107" width="354" height="133" rx="10"/>
+            <rect class="demo-copper" x="62" y="89" width="123" height="12" rx="3"/>
+            <rect class="demo-copper" x="170" y="245" width="98" height="12" rx="3"/>
+            <path class="demo-copper" d="M173 101H197L192 173L197 246H173L178 173Z"/>
+            <rect class="demo-pad" x="233" y="271" width="68" height="13" rx="4"/>
+            <rect class="demo-fiber" x="418" y="171" width="49" height="28" rx="14"/>
+            <path class="demo-guide" d="M418 185H374Q340 185 340 151V107"/>
+            <path class="demo-link" d="M340 107V76"/>
+            <g class="demo-electric"><path data-signal-route data-travel="4100" data-pulses="2" d="M79 76V95H185V251H266V270"/></g>
+            <g class="demo-optical"><path data-signal-route data-travel="4100" data-delay="250" data-pulses="2" d="M462 185H374Q340 185 340 151V76"/></g>
+            <text class="demo-secondary" x="224" y="143">玻璃中介層</text>
+            <text class="demo-secondary" x="425" y="161">光纖</text>
+            <text class="demo-secondary" x="91" y="129">上層 RDL</text>
+            <text class="demo-secondary" x="90" y="222">銅 TGV</text>
+            <text class="demo-secondary" x="276" y="228">玻璃光波導</text>
+            <text class="demo-secondary" x="275" y="256">下層 RDL</text>
+            <text class="demo-secondary" x="307" y="287">封裝接點</text>
+          </svg>
+          <figcaption class="signal-demo-caption">
+            <span id="glass-demo-label">紫色走金屬重佈線與銅通孔；綠色走玻璃內的光波導。剖面以錯開的位置呈現兩條路徑。</span>
+            <button class="signal-demo-toggle" type="button" data-demo-label="光電路徑">播放光電路徑</button>
+          </figcaption>
+        </figure>
+        <p>電路圖示從上層重佈線（RDL）穿到封裝接點。光在玻璃內由局部折射率較高的區域引導，在晶片側透過耦合結構接到 PIC。兩條路可以整合在同一片玻璃上，光電轉換在晶片完成。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></p>
+      </section>
       <div class="optics-notes tgv-notes">
         <section class="surface optics-note" aria-labelledby="tgv-placement-title">
           <h4 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h4>
@@ -147,6 +240,10 @@
 
     <section id="ebo" class="wrap section" aria-labelledby="ebo-title">
       <div class="section-head" id="ebo-why"><div><p class="eyebrow">EXPANDED BEAM OPTICS</p><h2 id="ebo-title">為什麼需要 EBO？</h2></div><p>大量插接光纖時，一粒灰塵就可能讓人重新檢查、清潔和插接。把接合面的光束放大，可以降低同一粒灰塵遮掉的功率比例。</p></div>
+      <aside class="surface ebo-installation" aria-labelledby="ebo-installation-title">
+        <h3 id="ebo-installation-title">試裝案例省下約 85% 安裝時間</h3>
+        <p>3M 的資料中心試裝案例把 EBO 的現場作業時間與原接頭流程比較。擴束接合面對微粒較不敏感，可減少因污染造成的重檢、重清與再插接。實際節省會隨接頭數、現場潔淨度及驗收流程變動。<a class="ref" href="#ref-51" aria-label="資料來源 51">[51]</a></p>
+      </aside>
       <div id="eboWhy" class="schematic-panel surface"></div>
       <div class="subhead"><h3>哪些國際廠商已經開始採用？</h3></div>
       <div id="eboAdoption" class="adoption-grid"></div>
@@ -181,7 +278,7 @@
         <div id="archDiagram" class="arch-diagram" aria-hidden="true"></div>
         <div id="archDetail" class="arch-detail" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>同樣是「擴展」，晶粒、加速器、機櫃、園區和衛星要連的是不同端點。選一層，看適合的傳輸方式。</p></div>
+      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>選一層，沿著實際鏈路看資料走法、光從哪裡開始，以及各層怎麼驗收。同一條跨機櫃光纖屬於 Scale-Up 或 Scale-Out，要看它是在連同一個加速器運算域，還是在連不同的伺服器或叢集節點。</p></div>
       <div id="scaleAtlas" class="schematic-panel surface"></div>
     </section>
 
