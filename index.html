@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-dce902bf632e.css">
-  <script defer src="site-875b1dfa3473.js"></script>
+  <link rel="stylesheet" href="site-df483b7d64b7.css">
+  <script defer src="site-d79c0781734b.js"></script>
 </head>
 <body>
   <header class="top">
@@ -109,7 +109,6 @@
             </svg>
             <figcaption class="signal-demo-caption">
               <span id="fr4-demo-label">四個近紅外波長同時在線。顏色用來區分通道。</span>
-              <button class="signal-demo-toggle" type="button" data-demo-label="合波動畫">播放合波動畫</button>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
@@ -146,7 +145,6 @@
             </svg>
             <figcaption class="signal-demo-caption">
               <span id="laser-demo-label">金色連續光提供光源，紫色電訊號帶入資料，綠色是調變後送出的資料光。</span>
-              <button class="signal-demo-toggle" type="button" data-demo-label="供光動畫">播放供光動畫</button>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
@@ -167,11 +165,11 @@
         <div id="glassDiagram" class="engineering-diagram"></div>
         <div id="glassDetail" class="diagram-information" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。捲到圖會自動示範五步，也能點選步驟查看細節。</p></div>
+      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。捲到圖會自動示範五步，每步停留 8 秒。可暫停、繼續，或直接點選步驟查看細節。</p></div>
       <div id="tgvLab" class="schematic-panel surface"></div>
       <section id="glass-signal" class="surface optics-note glass-signal" aria-labelledby="glass-signal-title">
         <h4 id="glass-signal-title">同一片玻璃裡，光和電怎麼走？</h4>
-        <figure class="signal-demo" data-demo-loop aria-labelledby="glass-demo-label">
+        <figure class="signal-demo" aria-labelledby="glass-demo-label">
           <svg class="signal-demo-art" viewBox="0 0 480 310" role="img" aria-labelledby="glass-demo-title glass-demo-desc">
             <title id="glass-demo-title">玻璃中介層的電性通孔與光波導剖面</title>
             <desc id="glass-demo-desc">紫色電訊號從 ASIC 經上層重佈線、垂直的鍍銅玻璃通孔和下層重佈線到封裝接點；綠色資料光從右側光纖沿玻璃波導進入光子晶片。</desc>
@@ -206,43 +204,79 @@
           <div><dt class="demo-optical">綠色・資料光</dt><dd>以接收端為例，資料已在上游調變到光上。光從右側光纖進入玻璃波導，由折射率較高的區域引導，再耦合進光子晶片（PIC），由光偵測器轉回電訊號。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
         </dl>
       </section>
-      <div class="optics-notes tgv-notes">
-        <section class="surface optics-note" aria-labelledby="tgv-placement-title">
-          <h4 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h4>
-          <figure class="signal-demo placement-demo" data-demo-loop aria-labelledby="placement-demo-label">
-            <svg class="signal-demo-art" viewBox="0 0 360 244" role="img" aria-labelledby="placement-demo-title">
-              <title id="placement-demo-title">暫時玻璃載具、玻璃核心與玻璃中介層的位置</title>
-              <text x="17" y="24">暫時載具</text>
-              <rect class="demo-device" x="142" y="12" width="186" height="26" rx="4"/>
-              <text class="demo-secondary" x="235" y="31" text-anchor="middle">待封裝面板</text>
-              <rect class="demo-glass demo-removable" x="142" y="39" width="186" height="16" rx="3"/>
-              <path class="placement-guide" d="M235 55V68l-5-6m5 6 5-6"/>
-              <text x="17" y="100">玻璃核心</text>
-              <rect class="demo-device" x="142" y="81" width="186" height="12" rx="3"/>
-              <rect class="demo-glass" x="142" y="93" width="186" height="30" rx="3"/>
-              <rect class="demo-device" x="142" y="123" width="186" height="12" rx="3"/>
-              <rect class="demo-copper" x="231" y="92" width="8" height="33"/>
-              <g class="demo-electric"><path data-signal-route data-travel="1550" data-delay="1300" data-pulses="1" d="M185 87H235V129H283"/></g>
-              <text x="17" y="179">玻璃中介層</text>
-              <rect class="demo-device" x="147" y="153" width="72" height="26" rx="4"/>
-              <rect class="demo-photonic demo-device" x="253" y="153" width="70" height="26" rx="4"/>
-              <text class="demo-secondary" x="183" y="171" text-anchor="middle">ASIC</text>
-              <text class="demo-secondary" x="288" y="171" text-anchor="middle">PIC</text>
-              <rect class="demo-glass" x="142" y="179" width="186" height="30" rx="3"/>
-              <rect class="demo-device" x="142" y="211" width="186" height="16" rx="3"/>
-              <g class="demo-electric"><path data-signal-route data-travel="1550" data-delay="3000" data-pulses="1" d="M177 180V219H227"/></g>
-              <g class="demo-optical"><path data-signal-route data-travel="1550" data-delay="3000" data-pulses="1" d="M326 195H304Q288 195 288 181"/></g>
+      <section class="placement-overview" aria-labelledby="tgv-placement-title">
+        <div class="subhead">
+          <h3 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h3>
+          <p>三張剖面對照玻璃的位置與用途。紫色標示金屬電路，綠色標示資料光路。各圖都是獨立構型示意。</p>
+        </div>
+        <div class="placement-diagrams">
+          <figure class="signal-demo placement-demo" aria-labelledby="placement-carrier-title">
+            <h4 id="placement-carrier-title">暫時玻璃載具</h4>
+            <svg class="signal-demo-art" viewBox="0 0 420 210" role="img" aria-labelledby="placement-carrier-desc">
+              <title id="placement-carrier-desc">玻璃載具透過暫時黏著層支撐面板，製程後向下剝離</title>
+              <rect class="demo-device" x="40" y="33" width="246" height="42" rx="6"/>
+              <text x="163" y="60" text-anchor="middle">待封裝面板</text>
+              <rect class="placement-adhesive" x="40" y="75" width="246" height="12"/>
+              <path class="placement-guide" d="M286 81H297"/>
+              <text class="demo-secondary" x="302" y="86">暫時黏著層</text>
+              <g class="demo-removable">
+                <rect class="demo-glass" x="40" y="87" width="246" height="35" rx="5"/>
+                <text x="163" y="110" text-anchor="middle">玻璃載具</text>
+              </g>
+              <path class="placement-guide" d="M318 114V154l-7-7m7 7 7-7"/>
+              <text class="demo-secondary" x="318" y="177">製程後剝離</text>
             </svg>
-            <figcaption class="signal-demo-caption">
-              <span id="placement-demo-label">載具會移除，核心與中介層保留在封裝內。</span>
-            </figcaption>
+            <figcaption class="signal-demo-caption">載具在製程中透過暫時黏著層托住面板，後續會剝離。單純支撐時通常無須做 TGV。</figcaption>
           </figure>
-          <dl class="schematic-facts">
-            <div><dt>暫時玻璃載具</dt><dd>在製程中托住面板，之後移除。這個用途只需要機械支撐，通常無須通孔。</dd></div>
-            <div><dt>玻璃核心載板</dt><dd>玻璃保留在封裝內，金屬化 TGV 銜接上下層佈線，依設計傳送電源、接地或訊號。</dd></div>
-            <div><dt>玻璃中介層</dt><dd>位於晶片與載板之間，提供近端晶片的佈線。光電整合研究曾將金屬 RDL、電性 TGV 和玻璃光波導做在同一片基板。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a><a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></dd></div>
-          </dl>
-        </section>
+
+          <figure class="signal-demo placement-demo" aria-labelledby="placement-core-title">
+            <h4 id="placement-core-title">玻璃核心載板</h4>
+            <svg class="signal-demo-art" viewBox="0 0 420 210" role="img" aria-labelledby="placement-core-desc">
+              <title id="placement-core-desc">玻璃核心在封裝載板內，紫色電路沿上層佈線、銅 TGV 和下層佈線導通</title>
+              <rect class="demo-device" x="40" y="32" width="246" height="32" rx="5"/>
+              <text class="demo-secondary" x="302" y="53">上層佈線</text>
+              <rect class="demo-glass" x="40" y="64" width="246" height="68"/>
+              <text x="104" y="104" text-anchor="middle">玻璃核心</text>
+              <rect class="demo-copper" x="185" y="64" width="17" height="68" rx="3"/>
+              <path class="placement-guide" d="M202 96H224"/>
+              <text class="demo-secondary" x="230" y="101">銅 TGV</text>
+              <rect class="demo-device" x="40" y="132" width="246" height="32" rx="5"/>
+              <text class="demo-secondary" x="302" y="153">下層佈線</text>
+              <circle class="demo-copper" cx="83" cy="178" r="9"/><circle class="demo-copper" cx="154" cy="178" r="9"/>
+              <circle class="demo-copper" cx="223" cy="178" r="9"/><circle class="demo-copper" cx="262" cy="178" r="9"/>
+              <text class="demo-secondary" x="302" y="183">焊球接點</text>
+              <g class="demo-electric"><path data-signal-route data-travel="3100" data-pulses="2" d="M82 48H193V148H262V169"/></g>
+            </svg>
+            <figcaption class="signal-demo-caption">玻璃是載板的永久核心。金屬化 TGV 把上下層佈線接起來，依設計可傳送電源、接地或電訊號。<a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></figcaption>
+          </figure>
+
+          <figure class="signal-demo placement-demo" aria-labelledby="placement-interposer-title">
+            <h4 id="placement-interposer-title">玻璃中介層</h4>
+            <svg class="signal-demo-art" viewBox="0 0 420 210" role="img" aria-labelledby="placement-interposer-desc">
+              <title id="placement-interposer-desc">ASIC 和 PIC 位於玻璃中介層上。紫色電路經 RDL 和 TGV 通往載板，綠色光由邊緣光纖經波導耦合進 PIC</title>
+              <rect class="demo-device" x="40" y="23" width="109" height="36" rx="6"/>
+              <rect class="demo-photonic demo-device" x="192" y="23" width="109" height="36" rx="6"/>
+              <text x="94" y="47" text-anchor="middle">ASIC</text>
+              <text x="246" y="47" text-anchor="middle">PIC</text>
+              <rect class="demo-copper" x="40" y="62" width="120" height="10" rx="2"/>
+              <rect class="demo-glass" x="40" y="72" width="302" height="70" rx="4"/>
+              <text class="demo-secondary" x="55" y="88">上層 RDL</text>
+              <text class="demo-secondary" x="53" y="117">玻璃中介層</text>
+              <rect class="demo-copper" x="151" y="72" width="12" height="70" rx="3"/>
+              <text class="demo-secondary" x="171" y="120">銅 TGV</text>
+              <rect class="demo-fiber" x="342" y="90" width="56" height="22" rx="11"/>
+              <text class="demo-secondary" x="348" y="80">光纖</text>
+              <text class="demo-secondary" x="256" y="129">玻璃波導</text>
+              <rect class="demo-device" x="40" y="146" width="302" height="37" rx="5"/>
+              <text x="231" y="171" text-anchor="middle">封裝載板</text>
+              <g class="demo-electric"><path data-signal-route data-travel="3400" data-pulses="2" d="M94 59V67H157V160H132"/></g>
+              <g class="demo-optical"><path data-signal-route data-travel="3400" data-pulses="2" d="M397 101H270Q246 101 246 77V59"/></g>
+            </svg>
+            <figcaption class="signal-demo-caption">中介層位於晶片與載板之間。電可由 RDL 與 TGV 接往載板，光則可從封裝邊緣沿玻璃波導耦合進 PIC。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="optics-notes tgv-notes">
         <section class="surface optics-note" aria-labelledby="tgv-yield-title">
           <h4 id="tgv-yield-title">哪些缺陷會拖累良率？</h4>
           <dl class="schematic-facts">
