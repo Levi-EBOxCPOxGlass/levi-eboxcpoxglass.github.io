@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-1c3aad09b975.css">
-  <script defer src="site-bf300ce06e80.js"></script>
+  <link rel="stylesheet" href="site-dce902bf632e.css">
+  <script defer src="site-875b1dfa3473.js"></script>
 </head>
 <body>
   <header class="top">
@@ -167,11 +167,11 @@
         <div id="glassDiagram" class="engineering-diagram"></div>
         <div id="glassDetail" class="diagram-information" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。播放完整製程，或點選步驟看成孔、金屬化、佈線和檢查。</p></div>
+      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。捲到圖會自動示範五步，也能點選步驟查看細節。</p></div>
       <div id="tgvLab" class="schematic-panel surface"></div>
       <section id="glass-signal" class="surface optics-note glass-signal" aria-labelledby="glass-signal-title">
         <h4 id="glass-signal-title">同一片玻璃裡，光和電怎麼走？</h4>
-        <figure class="signal-demo" aria-labelledby="glass-demo-label">
+        <figure class="signal-demo" data-demo-loop aria-labelledby="glass-demo-label">
           <svg class="signal-demo-art" viewBox="0 0 480 310" role="img" aria-labelledby="glass-demo-title glass-demo-desc">
             <title id="glass-demo-title">玻璃中介層的電性通孔與光波導剖面</title>
             <desc id="glass-demo-desc">紫色電訊號從 ASIC 經上層重佈線、垂直的鍍銅玻璃通孔和下層重佈線到封裝接點；綠色資料光從右側光纖沿玻璃波導進入光子晶片。</desc>
@@ -199,7 +199,6 @@
           </svg>
           <figcaption class="signal-demo-caption">
             <span id="glass-demo-label">紫色是 ASIC 電路上的電訊號。綠色是從光纖接收、已帶有資料的光訊號。</span>
-            <button class="signal-demo-toggle" type="button" data-demo-label="光電路徑">播放光電路徑</button>
           </figcaption>
         </figure>
         <dl class="schematic-facts glass-signal-legend">
@@ -210,7 +209,7 @@
       <div class="optics-notes tgv-notes">
         <section class="surface optics-note" aria-labelledby="tgv-placement-title">
           <h4 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h4>
-          <figure class="signal-demo placement-demo" aria-labelledby="placement-demo-label">
+          <figure class="signal-demo placement-demo" data-demo-loop aria-labelledby="placement-demo-label">
             <svg class="signal-demo-art" viewBox="0 0 360 244" role="img" aria-labelledby="placement-demo-title">
               <title id="placement-demo-title">暫時玻璃載具、玻璃核心與玻璃中介層的位置</title>
               <text x="17" y="24">暫時載具</text>
@@ -236,7 +235,6 @@
             </svg>
             <figcaption class="signal-demo-caption">
               <span id="placement-demo-label">載具會移除，核心與中介層保留在封裝內。</span>
-              <button class="signal-demo-toggle" type="button" data-demo-label="封裝層次">播放封裝層次</button>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
