@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-be64bf41788e.css">
-  <script defer src="site-1ac8fc2b0d07.js"></script>
+  <link rel="stylesheet" href="site-7f0a08214023.css">
+  <script defer src="site-c24169c36541.js"></script>
 </head>
 <body>
   <header class="top">
@@ -30,13 +30,13 @@
     <svg class="optics-materials" width="0" height="0" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="optics-metal" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop stop-color="#465967"/><stop offset=".55" stop-color="#344754"/><stop offset="1" stop-color="#263844"/>
+          <stop stop-color="#fffaf0"/><stop offset="1" stop-color="#eee0c7"/>
         </linearGradient>
         <linearGradient id="optics-glass" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop stop-color="#38686f"/><stop offset=".48" stop-color="#27505b"/><stop offset="1" stop-color="#193a49"/>
+          <stop stop-color="#eaf4ed"/><stop offset="1" stop-color="#cbded5"/>
         </linearGradient>
         <linearGradient id="optics-copper" x2="0" y2="1" gradientUnits="objectBoundingBox">
-          <stop stop-color="#f1c089"/><stop offset=".45" stop-color="#b67a53"/><stop offset="1" stop-color="#80523b"/>
+          <stop stop-color="#d7a07a"/><stop offset="1" stop-color="#a96f4d"/>
         </linearGradient>
       </defs>
     </svg>
@@ -93,7 +93,7 @@
             <li>1271 nm</li><li>1291 nm</li><li>1311 nm</li><li>1331 nm</li>
           </ul>
           <figure class="signal-demo" aria-labelledby="fr4-demo-label">
-            <svg class="signal-demo-art optics-drawing fr4-drawing" viewBox="0 0 480 228" data-pulse-radius="3" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
+            <svg class="signal-demo-art optics-drawing fr4-drawing" viewBox="0 0 480 200" data-pulse-radius="3" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
               <title id="fr4-demo-title">FR4 四波合波與解波</title>
               <desc id="fr4-demo-desc">四條波長從左送入合波器，共用一芯單模光纖，在右端解波器分開。</desc>
               <path class="optics-device-shell" d="M113 61H164L185 83V151L164 172H113L101 160V73Z"/>
@@ -129,13 +129,10 @@
                 <circle class="optics-port" cx="105" cy="164" r="3.5"/><circle class="optics-port" cx="375" cy="164" r="3.5"/>
                 <text x="64" y="170" text-anchor="end">1331</text><text x="415" y="170">1331</text>
               </g>
-              <path class="optics-trace-detail" d="M118 195H362m0 0-7-4m7 4-7 4"/>
-              <text class="demo-secondary" x="64" y="201" text-anchor="end">nm</text>
-              <text class="demo-secondary" x="240" y="216" text-anchor="middle">資料傳輸方向</text>
-              <text class="demo-secondary" x="415" y="201">nm</text>
+              <path class="optics-trace-detail" d="M118 187H362m0 0-7-4m7 4-7 4"/>
             </svg>
             <figcaption class="signal-demo-caption">
-              <span id="fr4-demo-label">左側四路資料光合進同一芯光纖，右側按波長分回四路。顏色用來區分近紅外通道。</span>
+              <span id="fr4-demo-label">左側四路資料光合進同一芯光纖，右側按波長分回四路。顏色區分近紅外通道，波長單位為 nm。</span>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
@@ -415,7 +412,12 @@
       <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示公開的產品、分工或技術階段。</p></div>
       <div class="surface player-panel">
         <div id="playerFilters" class="segments" role="group" aria-label="按產業角色篩選"></div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表"><table class="player-table"><thead><tr><th scope="col">玩家</th><th scope="col">供應環節</th><th scope="col">公開案例與可驗證進展</th><th scope="col">階段</th></tr></thead><tbody id="playerRows"></tbody></table></div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表">
+          <table class="player-table" role="table">
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">玩家</th><th scope="col" role="columnheader">供應環節</th><th scope="col" role="columnheader">公開案例與可驗證進展</th><th scope="col" role="columnheader">階段</th></tr></thead>
+            <tbody id="playerRows" role="rowgroup"></tbody>
+          </table>
+        </div>
       </div>
       <article id="gseoCase" class="surface case-study"></article>
     </section>
