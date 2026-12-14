@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-928e2b43e206.css">
-  <script defer src="site-f625fe95b3c2.js"></script>
+  <link rel="stylesheet" href="site-1c3aad09b975.css">
+  <script defer src="site-bf300ce06e80.js"></script>
 </head>
 <body>
   <header class="top">
@@ -167,7 +167,7 @@
         <div id="glassDiagram" class="engineering-diagram"></div>
         <div id="glassDetail" class="diagram-information" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。點選製程步驟，看孔形如何影響鍍銅和良率，以及銅與重佈線（RDL）如何接在一起。</p></div>
+      <div class="subhead" id="tgv"><p class="eyebrow">THROUGH-GLASS VIA</p><h3>剖開 TGV，從玻璃孔做到電路</h3><p>玻璃通孔（TGV）經金屬化後，可把玻璃兩面的接點電性接通。播放完整製程，或點選步驟看成孔、金屬化、佈線和檢查。</p></div>
       <div id="tgvLab" class="schematic-panel surface"></div>
       <section id="glass-signal" class="surface optics-note glass-signal" aria-labelledby="glass-signal-title">
         <h4 id="glass-signal-title">同一片玻璃裡，光和電怎麼走？</h4>
@@ -198,15 +198,47 @@
             <text class="demo-secondary" x="307" y="287">封裝接點</text>
           </svg>
           <figcaption class="signal-demo-caption">
-            <span id="glass-demo-label">紫色走金屬重佈線與銅通孔；綠色走玻璃內的光波導。剖面以錯開的位置呈現兩條路徑。</span>
+            <span id="glass-demo-label">紫色是 ASIC 電路上的電訊號。綠色是從光纖接收、已帶有資料的光訊號。</span>
             <button class="signal-demo-toggle" type="button" data-demo-label="光電路徑">播放光電路徑</button>
           </figcaption>
         </figure>
-        <p>電路圖示從上層重佈線（RDL）穿到封裝接點。光在玻璃內由局部折射率較高的區域引導，在晶片側透過耦合結構接到 PIC。兩條路可以整合在同一片玻璃上，光電轉換在晶片完成。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></p>
+        <dl class="schematic-facts glass-signal-legend">
+          <div><dt class="demo-electric">紫色・電訊號</dt><dd>以 ASIC 送出的電壓變化為例，沿上層銅重佈線（RDL）走到金屬化 TGV，垂直穿過玻璃，再由下層 RDL 接到封裝接點。</dd></div>
+          <div><dt class="demo-optical">綠色・資料光</dt><dd>以接收端為例，資料已在上游調變到光上。光從右側光纖進入玻璃波導，由折射率較高的區域引導，再耦合進光子晶片（PIC），由光偵測器轉回電訊號。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
+        </dl>
       </section>
       <div class="optics-notes tgv-notes">
         <section class="surface optics-note" aria-labelledby="tgv-placement-title">
           <h4 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h4>
+          <figure class="signal-demo placement-demo" aria-labelledby="placement-demo-label">
+            <svg class="signal-demo-art" viewBox="0 0 360 244" role="img" aria-labelledby="placement-demo-title">
+              <title id="placement-demo-title">暫時玻璃載具、玻璃核心與玻璃中介層的位置</title>
+              <text x="17" y="24">暫時載具</text>
+              <rect class="demo-device" x="142" y="12" width="186" height="26" rx="4"/>
+              <text class="demo-secondary" x="235" y="31" text-anchor="middle">待封裝面板</text>
+              <rect class="demo-glass demo-removable" x="142" y="39" width="186" height="16" rx="3"/>
+              <path class="placement-guide" d="M235 55V68l-5-6m5 6 5-6"/>
+              <text x="17" y="100">玻璃核心</text>
+              <rect class="demo-device" x="142" y="81" width="186" height="12" rx="3"/>
+              <rect class="demo-glass" x="142" y="93" width="186" height="30" rx="3"/>
+              <rect class="demo-device" x="142" y="123" width="186" height="12" rx="3"/>
+              <rect class="demo-copper" x="231" y="92" width="8" height="33"/>
+              <g class="demo-electric"><path data-signal-route data-travel="1550" data-delay="1300" data-pulses="1" d="M185 87H235V129H283"/></g>
+              <text x="17" y="179">玻璃中介層</text>
+              <rect class="demo-device" x="147" y="153" width="72" height="26" rx="4"/>
+              <rect class="demo-photonic demo-device" x="253" y="153" width="70" height="26" rx="4"/>
+              <text class="demo-secondary" x="183" y="171" text-anchor="middle">ASIC</text>
+              <text class="demo-secondary" x="288" y="171" text-anchor="middle">PIC</text>
+              <rect class="demo-glass" x="142" y="179" width="186" height="30" rx="3"/>
+              <rect class="demo-device" x="142" y="211" width="186" height="16" rx="3"/>
+              <g class="demo-electric"><path data-signal-route data-travel="1550" data-delay="3000" data-pulses="1" d="M177 180V219H227"/></g>
+              <g class="demo-optical"><path data-signal-route data-travel="1550" data-delay="3000" data-pulses="1" d="M326 195H304Q288 195 288 181"/></g>
+            </svg>
+            <figcaption class="signal-demo-caption">
+              <span id="placement-demo-label">載具會移除，核心與中介層保留在封裝內。</span>
+              <button class="signal-demo-toggle" type="button" data-demo-label="封裝層次">播放封裝層次</button>
+            </figcaption>
+          </figure>
           <dl class="schematic-facts">
             <div><dt>暫時玻璃載具</dt><dd>在製程中托住面板，之後移除。這個用途只需要機械支撐，通常無須通孔。</dd></div>
             <div><dt>玻璃核心載板</dt><dd>玻璃保留在封裝內，金屬化 TGV 銜接上下層佈線，依設計傳送電源、接地或訊號。</dd></div>
@@ -247,14 +279,14 @@
       <div id="eboWhy" class="schematic-panel surface"></div>
       <div class="subhead"><h3>哪些國際廠商已經開始採用？</h3></div>
       <div id="eboAdoption" class="adoption-grid"></div>
-      <div class="subhead"><h3>光怎麼跨過接合面？</h3><p>先看折返式插芯的剖面，再用下方實驗調整灰塵、偏移與傾角。</p></div>
+      <div class="subhead"><h3>光怎麼跨過接合面？</h3><p>兩張圖看的是同一個擴束原理。上圖把插芯剖開，看光如何折轉、擴束、跨過兩個插芯之間的空隙，再收回對側光纖。下方實驗把折轉光路攤成直線，讓你單獨調整灰塵、橫向偏移或傾角，比較擴束與物理接觸的透過功率。</p></div>
       <div class="diagram-card surface ebo-cutaway">
-        <div class="diagram-toolbar"><h3>折返式插芯剖面</h3><div class="segments" id="cutawayModes" role="group" aria-label="接頭接合狀態"></div></div>
+        <div class="diagram-toolbar"><h3>插芯構造與折返光路</h3><div class="segments" id="cutawayModes" role="group" aria-label="接頭接合狀態"></div></div>
         <div id="cutawayDiagram" class="engineering-diagram"></div>
         <div id="cutawayDetail" class="diagram-information" aria-live="polite"></div>
       </div>
       <div class="lab-panel" id="ebo-bench">
-        <div class="bench"><div class="bench-head"><span id="benchTitle">接合面剖面</span><div class="segments" id="beamModes" role="group" aria-label="接頭種類"><button data-beam="ebo" aria-pressed="true">EBO 擴束</button><button data-beam="pc" aria-pressed="false">物理接觸</button></div></div>
+        <div class="bench"><div class="bench-head"><span id="benchTitle">接合面容差實驗</span><div class="segments" id="beamModes" role="group" aria-label="接頭種類"><button data-beam="ebo" aria-pressed="true">EBO 擴束</button><button data-beam="pc" aria-pressed="false">物理接觸</button></div></div>
           <canvas id="beamCanvas" role="img" aria-label="接頭剖面與光束示意。"></canvas>
           <div class="bench-foot"><span id="beamCaption"></span></div>
         </div>
@@ -278,7 +310,7 @@
         <div id="archDiagram" class="arch-diagram" aria-hidden="true"></div>
         <div id="archDetail" class="arch-detail" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>選一層，沿著實際鏈路看資料走法、光從哪裡開始，以及各層怎麼驗收。同一條跨機櫃光纖屬於 Scale-Up 或 Scale-Out，要看它是在連同一個加速器運算域，還是在連不同的伺服器或叢集節點。</p></div>
+      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>從封裝內晶粒開始，往外依序看機櫃內的加速器互連、機櫃間的叢集網路、跨資料中心光網路，以及非地面鏈路。選一個層級，圖上會播放該層的資料走法。</p></div>
       <div id="scaleAtlas" class="schematic-panel surface"></div>
     </section>
 
@@ -287,7 +319,7 @@
       <div id="chainTabs" class="chain-tabs" role="group" aria-label="供應鏈環節"></div>
       <div id="chainDetail" class="surface chain-detail" aria-live="polite"></div>
       <div id="industryNotes" class="technical-grid"></div>
-      <div class="subhead"><h3>全球與台灣玩家</h3><p>依角色篩選。公開案例欄標示已揭露的產品、合作或技術階段。</p></div>
+      <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示公開的產品、分工或技術階段。</p></div>
       <div class="surface player-panel">
         <div id="playerFilters" class="segments" role="group" aria-label="按產業角色篩選"></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表"><table class="player-table"><thead><tr><th scope="col">玩家</th><th scope="col">供應環節</th><th scope="col">公開案例與可驗證進展</th><th scope="col">階段</th></tr></thead><tbody id="playerRows"></tbody></table></div>
