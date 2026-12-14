@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-4aac06751814.css">
-  <script defer src="site-fcb96ed39dab.js"></script>
+  <link rel="stylesheet" href="site-be64bf41788e.css">
+  <script defer src="site-1ac8fc2b0d07.js"></script>
 </head>
 <body>
   <header class="top">
@@ -27,6 +27,19 @@
     <a class="top-source" href="#sources">資料來源</a>
   </header>
   <main id="top">
+    <svg class="optics-materials" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="optics-metal" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#465967"/><stop offset=".55" stop-color="#344754"/><stop offset="1" stop-color="#263844"/>
+        </linearGradient>
+        <linearGradient id="optics-glass" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#38686f"/><stop offset=".48" stop-color="#27505b"/><stop offset="1" stop-color="#193a49"/>
+        </linearGradient>
+        <linearGradient id="optics-copper" x2="0" y2="1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#f1c089"/><stop offset=".45" stop-color="#b67a53"/><stop offset="1" stop-color="#80523b"/>
+        </linearGradient>
+      </defs>
+    </svg>
     <section class="intro wrap" aria-labelledby="headline">
       <div class="intro-lead"><p class="eyebrow"><span></span> BROADCOM BAILLY · 51.2 Tb/s</p><h1 id="headline">跟著一筆資料<br><span>走出 CPO 交換器</span></h1>
         <p>從 Tomahawk 5 交換晶片選出一個 400G 埠，跟著電訊號穿過封裝、變成四個波長的光，最後在另一座機櫃還原成資料。</p>
@@ -80,35 +93,49 @@
             <li>1271 nm</li><li>1291 nm</li><li>1311 nm</li><li>1331 nm</li>
           </ul>
           <figure class="signal-demo" aria-labelledby="fr4-demo-label">
-            <svg class="signal-demo-art" viewBox="0 0 480 240" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
+            <svg class="signal-demo-art optics-drawing fr4-drawing" viewBox="0 0 480 228" data-pulse-radius="3" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
               <title id="fr4-demo-title">FR4 四波合波與解波</title>
               <desc id="fr4-demo-desc">四條波長從左送入合波器，共用一芯單模光纖，在右端解波器分開。</desc>
-              <rect class="demo-device" x="105" y="62" width="66" height="138" rx="10"/>
-              <rect class="demo-device" x="309" y="62" width="66" height="138" rx="10"/>
-              <rect class="demo-fiber" x="170" y="110" width="140" height="36" rx="18"/>
-              <text x="138" y="44" text-anchor="middle">合波</text>
-              <text x="342" y="44" text-anchor="middle">解波</text>
-              <text x="240" y="94" text-anchor="middle">一芯單模纖</text>
+              <path class="optics-device-shell" d="M113 61H164L185 83V151L164 172H113L101 160V73Z"/>
+              <path class="optics-device-shell" d="M367 61H316L295 83V151L316 172H367L379 160V73Z"/>
+              <path class="optics-trace-detail" d="M117 66H162L176 81M363 66H318L304 81M111 166H158M369 166H322"/>
+              <rect class="optics-fiber-shell" x="166" y="97" width="148" height="39" rx="19.5"/>
+              <rect class="optics-fiber-core" x="178" y="104" width="124" height="25" rx="12.5"/>
+              <path class="optics-trace-detail" d="M179 103H301M180 131H300"/>
+              <path class="optics-fiber-collar" d="M184 97V136M296 97V136"/>
+
+              <text x="142" y="43" text-anchor="middle">合波器</text>
+              <text x="338" y="43" text-anchor="middle">解波器</text>
+              <text x="240" y="75" text-anchor="middle">一芯單模纖</text>
+              <path class="optics-trace-detail" d="M240 81V95"/>
+
               <g class="lambda-1271">
-                <path data-signal-route d="M83 84H105C127 84 146 115 172 117H308C334 117 353 84 375 84H403"/>
-                <text x="12" y="90">1271</text><text x="416" y="90">1271</text>
+                <path data-signal-route d="M80 71H105C134 71 146 105 180 108H300C334 105 346 71 375 71H400"/>
+                <circle class="optics-port" cx="105" cy="71" r="3.5"/><circle class="optics-port" cx="375" cy="71" r="3.5"/>
+                <text x="64" y="77" text-anchor="end">1271</text><text x="415" y="77">1271</text>
               </g>
               <g class="lambda-1291">
-                <path data-signal-route d="M83 114H105C127 114 146 122 172 124H308C334 124 353 114 375 114H403"/>
-                <text x="12" y="120">1291</text><text x="416" y="120">1291</text>
+                <path data-signal-route d="M80 102H105C134 102 148 112 180 114H300C332 112 346 102 375 102H400"/>
+                <circle class="optics-port" cx="105" cy="102" r="3.5"/><circle class="optics-port" cx="375" cy="102" r="3.5"/>
+                <text x="64" y="108" text-anchor="end">1291</text><text x="415" y="108">1291</text>
               </g>
               <g class="lambda-1311">
-                <path data-signal-route d="M83 144H105C127 144 146 133 172 132H308C334 132 353 144 375 144H403"/>
-                <text x="12" y="150">1311</text><text x="416" y="150">1311</text>
+                <path data-signal-route d="M80 133H105C134 133 148 121 180 120H300C332 121 346 133 375 133H400"/>
+                <circle class="optics-port" cx="105" cy="133" r="3.5"/><circle class="optics-port" cx="375" cy="133" r="3.5"/>
+                <text x="64" y="139" text-anchor="end">1311</text><text x="415" y="139">1311</text>
               </g>
               <g class="lambda-1331">
-                <path data-signal-route d="M83 174H105C127 174 146 142 172 139H308C334 139 353 174 375 174H403"/>
-                <text x="12" y="180">1331</text><text x="416" y="180">1331</text>
+                <path data-signal-route d="M80 164H105C134 164 146 133 180 126H300C334 133 346 164 375 164H400"/>
+                <circle class="optics-port" cx="105" cy="164" r="3.5"/><circle class="optics-port" cx="375" cy="164" r="3.5"/>
+                <text x="64" y="170" text-anchor="end">1331</text><text x="415" y="170">1331</text>
               </g>
-              <text class="demo-secondary" x="12" y="211">nm</text><text class="demo-secondary" x="416" y="211">nm</text>
+              <path class="optics-trace-detail" d="M118 195H362m0 0-7-4m7 4-7 4"/>
+              <text class="demo-secondary" x="64" y="201" text-anchor="end">nm</text>
+              <text class="demo-secondary" x="240" y="216" text-anchor="middle">資料傳輸方向</text>
+              <text class="demo-secondary" x="415" y="201">nm</text>
             </svg>
             <figcaption class="signal-demo-caption">
-              <span id="fr4-demo-label">四個近紅外波長同時在線。顏色用來區分通道。</span>
+              <span id="fr4-demo-label">左側四路資料光合進同一芯光纖，右側按波長分回四路。顏色用來區分近紅外通道。</span>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
@@ -170,18 +197,22 @@
       <section id="glass-signal" class="surface optics-note glass-signal" aria-labelledby="glass-signal-title">
         <h4 id="glass-signal-title">同一片玻璃裡，光和電怎麼走？</h4>
         <figure class="signal-demo" aria-labelledby="glass-demo-label">
-          <svg class="signal-demo-art glass-callout-diagram" viewBox="0 0 520 322" role="img" aria-labelledby="glass-demo-title glass-demo-desc">
+          <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 0 520 322" role="img" aria-labelledby="glass-demo-title glass-demo-desc">
             <title id="glass-demo-title">玻璃中介層的電性通孔與光波導剖面</title>
             <desc id="glass-demo-desc">左側紫色電訊號由 ASIC 經上層重佈線、銅 TGV 和下層重佈線到封裝接點。右側綠色資料光由光纖沿玻璃波導進入 PIC。</desc>
+            <path class="optics-metal-side" d="M151 29L162 20H241L243 26H151ZM298 29L310 20H389L391 26H298Z"/>
             <rect class="demo-device" x="151" y="24" width="92" height="46" rx="9"/>
             <rect class="demo-device demo-photonic" x="298" y="24" width="93" height="46" rx="9"/>
             <text x="197" y="53" text-anchor="middle">ASIC</text>
             <text x="345" y="53" text-anchor="middle">PIC</text>
+            <path class="optics-glass-edge" d="M387 103L400 95V233L387 252Z"/>
             <rect class="demo-glass" x="154" y="103" width="233" height="140" rx="10"/>
+            <path class="optics-trace-detail" d="M163 110H379M163 232H379M163 237H379"/>
             <text class="demo-secondary" x="299" y="224" text-anchor="middle">玻璃中介層</text>
             <rect class="demo-copper" x="166" y="81" width="62" height="12" rx="3"/>
             <rect class="demo-copper" x="208" y="249" width="65" height="12" rx="3"/>
             <path class="demo-copper" d="M208 93H227L224 166L227 250H208L211 166Z"/>
+            <path class="optics-trace-detail" d="M171 84H223M214 251H266"/>
             <rect class="demo-pad" x="224" y="290" width="78" height="12" rx="4"/>
             <rect class="demo-fiber" x="387" y="168" width="105" height="25" rx="12"/>
             <path class="demo-guide" d="M387 180H371Q345 180 345 153V103"/>
@@ -215,80 +246,96 @@
           <h3 id="tgv-placement-title">TGV 在 CPO 封裝哪一層？</h3>
           <p>三張剖面對照玻璃的位置與用途。紫色標示金屬電路，綠色標示資料光路。各圖都是獨立構型示意。</p>
         </div>
-        <div class="placement-diagrams">
+        <div class="placement-diagrams surface">
           <figure class="signal-demo placement-demo" aria-labelledby="placement-carrier-title">
             <h4 id="placement-carrier-title">暫時玻璃載具</h4>
-            <svg class="signal-demo-art" viewBox="0 0 420 210" role="img" aria-labelledby="placement-carrier-desc">
+            <svg class="signal-demo-art optics-drawing" viewBox="0 14 420 182" role="img" aria-labelledby="placement-carrier-desc">
               <title id="placement-carrier-desc">玻璃載具透過暫時黏著層支撐面板，製程後向下剝離</title>
-              <rect class="demo-device" x="40" y="33" width="246" height="42" rx="6"/>
-              <text x="163" y="60" text-anchor="middle">待封裝面板</text>
-              <rect class="placement-adhesive" x="40" y="75" width="246" height="12"/>
-              <path class="placement-guide" d="M286 81H297"/>
-              <text class="demo-secondary" x="302" y="86">暫時黏著層</text>
+              <path class="optics-metal-side" d="M112 72H337L344 61V37L337 33V75H112Z"/>
+              <rect class="demo-device" x="112" y="33" width="225" height="42" rx="6"/>
+              <path class="optics-trace-detail" d="M122 69H326M126 40H142m-16 0v8m190-8h9v8"/>
+              <text x="224" y="60" text-anchor="middle">待封裝面板</text>
+              <rect class="placement-adhesive" x="112" y="75" width="225" height="12"/>
+              <path class="placement-guide" d="M105 81H112"/>
+              <text class="demo-secondary" x="101" y="86" text-anchor="end">暫時黏著層</text>
               <g class="demo-removable">
-                <rect class="demo-glass" x="40" y="87" width="246" height="35" rx="5"/>
-                <text x="163" y="110" text-anchor="middle">玻璃載具</text>
+                <rect class="demo-glass" x="112" y="87" width="225" height="35" rx="5"/>
+                <path class="optics-glass-edge" d="M112 116H337L346 108V115L337 123H112Z"/>
+                <path class="optics-trace-detail" d="M121 91H327"/>
+                <text x="224" y="110" text-anchor="middle">玻璃載具</text>
               </g>
-              <path class="placement-guide" d="M318 114V154l-7-7m7 7 7-7"/>
-              <text class="demo-secondary" x="318" y="177">製程後剝離</text>
+              <path class="placement-guide" d="M368 106V150l-7-7m7 7 7-7"/>
+              <text class="demo-secondary" x="368" y="173" text-anchor="middle">製程後剝離</text>
             </svg>
             <figcaption class="signal-demo-caption">載具在製程中透過暫時黏著層托住面板，後續會剝離。單純支撐時通常無須做 TGV。</figcaption>
           </figure>
 
           <figure class="signal-demo placement-demo" aria-labelledby="placement-core-title">
             <h4 id="placement-core-title">玻璃核心載板</h4>
-            <svg class="signal-demo-art" viewBox="0 0 420 210" role="img" aria-labelledby="placement-core-desc">
-              <title id="placement-core-desc">玻璃核心在封裝載板內，紫色電路沿上層佈線、銅 TGV 和下層佈線導通</title>
-              <rect class="demo-device" x="40" y="32" width="246" height="32" rx="5"/>
-              <text class="demo-secondary" x="302" y="53">上層佈線</text>
-              <rect class="demo-glass" x="40" y="64" width="246" height="68"/>
-              <text x="104" y="104" text-anchor="middle">玻璃核心</text>
-              <rect class="demo-copper" x="185" y="64" width="17" height="68" rx="3"/>
-              <path class="placement-guide" d="M202 96H224"/>
-              <text class="demo-secondary" x="230" y="101">銅 TGV</text>
-              <rect class="demo-device" x="40" y="132" width="246" height="32" rx="5"/>
-              <text class="demo-secondary" x="302" y="153">下層佈線</text>
-              <circle class="demo-copper" cx="83" cy="178" r="9"/><circle class="demo-copper" cx="154" cy="178" r="9"/>
-              <circle class="demo-copper" cx="223" cy="178" r="9"/><circle class="demo-copper" cx="262" cy="178" r="9"/>
-              <text class="demo-secondary" x="302" y="183">焊球接點</text>
-              <g class="demo-electric"><path data-signal-route data-travel="3100" data-pulses="2" d="M82 48H193V148H262V169"/></g>
+            <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 14 420 182" role="img" aria-labelledby="placement-core-desc">
+              <title id="placement-core-desc">玻璃核心在封裝載板內，紫色電路沿上層佈線、銅 TGV、下層佈線通往焊球接點</title>
+              <rect class="demo-device" x="112" y="32" width="225" height="32" rx="5"/>
+              <path class="optics-trace-detail" d="M120 40H328M120 57H328"/>
+              <path class="optics-glass-edge" d="M337 63L348 55V126L337 141Z"/>
+              <rect class="demo-glass" x="112" y="64" width="225" height="68"/>
+              <path class="optics-trace-detail" d="M116 121H334m-218 5h218M116 70H334"/>
+              <text x="265" y="104" text-anchor="middle">玻璃核心</text>
+              <rect class="demo-copper" x="190" y="64" width="17" height="68" rx="3"/>
+              <rect class="demo-device" x="112" y="132" width="225" height="32" rx="5"/>
+              <path class="optics-trace-detail" d="M120 138H328M120 157H328"/>
+              <circle class="demo-copper" cx="145" cy="177" r="9"/><circle class="demo-copper" cx="196" cy="177" r="9"/>
+              <circle class="demo-copper" cx="248" cy="177" r="9"/><circle class="demo-copper" cx="299" cy="177" r="9"/>
+              <g class="demo-electric">
+                <path data-signal-route data-travel="3100" data-pulses="2" d="M145 48H199V148H299V168"/>
+                <path class="glass-label-leader" d="M105 48H112 M105 98H190 M105 148H112 M105 177H136"/>
+                <text class="demo-secondary" x="101" y="53" text-anchor="end">上層佈線</text>
+                <text class="demo-secondary" x="101" y="103" text-anchor="end">銅 TGV</text>
+                <text class="demo-secondary" x="101" y="153" text-anchor="end">下層佈線</text>
+                <text class="demo-secondary" x="101" y="182" text-anchor="end">焊球接點</text>
+              </g>
             </svg>
-            <figcaption class="signal-demo-caption">
-              <p>玻璃是載板的永久核心。金屬化 TGV 把上下層佈線接起來，依設計可傳送電源、接地或電訊號。<a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></p>
-              <p><strong>單顆圓形是焊球。</strong>多顆焊球在封裝底部排成二維陣列，用來焊接到電路板，這種封裝稱為 BGA（Ball Grid Array，球柵陣列封裝）。剖面只畫出其中一排。</p>
-            </figcaption>
+            <figcaption class="signal-demo-caption">玻璃是載板的永久核心。金屬化 TGV 把上下層佈線接起來，依設計可傳送電源、接地或電訊號。<a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></figcaption>
           </figure>
 
           <figure class="signal-demo placement-demo" aria-labelledby="placement-interposer-title">
             <h4 id="placement-interposer-title">玻璃中介層</h4>
-            <svg class="signal-demo-art glass-callout-diagram" viewBox="0 0 420 210" role="img" aria-labelledby="placement-interposer-desc">
+            <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 14 420 182" role="img" aria-labelledby="placement-interposer-desc">
               <title id="placement-interposer-desc">ASIC 和 PIC 位於玻璃中介層上。紫色電路經 RDL 和 TGV 通往載板，綠色光由邊緣光纖經波導耦合進 PIC。</title>
-              <rect class="demo-device" x="127" y="25" width="86" height="38" rx="6"/>
-              <rect class="demo-photonic demo-device" x="248" y="25" width="86" height="38" rx="6"/>
-              <text x="170" y="50" text-anchor="middle">ASIC</text>
-              <text x="291" y="50" text-anchor="middle">PIC</text>
-              <rect class="demo-copper" x="127" y="66" width="70" height="10" rx="2"/>
-              <rect class="demo-glass" x="127" y="76" width="225" height="67" rx="4"/>
-              <rect class="demo-copper" x="184" y="76" width="13" height="67" rx="3"/>
-              <rect class="demo-fiber" x="352" y="90" width="46" height="22" rx="11"/>
-              <rect class="demo-device" x="127" y="148" width="225" height="37" rx="5"/>
+              <path class="optics-metal-side" d="M112 29L122 21H200L202 26H112ZM247 29L257 21H335L337 26H247Z"/>
+              <rect class="demo-device" x="112" y="25" width="90" height="38" rx="6"/>
+              <rect class="demo-photonic demo-device" x="247" y="25" width="90" height="38" rx="6"/>
+              <text x="157" y="50" text-anchor="middle">ASIC</text>
+              <text x="292" y="50" text-anchor="middle">PIC</text>
+              <rect class="demo-copper" x="112" y="66" width="94" height="10" rx="2"/>
+              <path class="optics-glass-edge" d="M337 76L349 69V135L337 148Z"/>
+              <rect class="demo-glass" x="112" y="76" width="225" height="67" rx="4"/>
+              <path class="optics-trace-detail" d="M116 82H331M116 138H331"/>
+              <rect class="demo-copper" x="192" y="76" width="14" height="67" rx="3"/>
+              <rect class="demo-fiber" x="337" y="90" width="59" height="22" rx="11"/>
+              <rect class="demo-device" x="112" y="148" width="225" height="37" rx="5"/>
+              <path class="optics-trace-detail" d="M120 154H328M120 178H328"/>
               <text x="270" y="172" text-anchor="middle">封裝載板</text>
               <g class="demo-electric">
-                <path data-signal-route data-travel="3400" data-pulses="2" d="M170 63V71H191V166H157"/>
-                <path class="glass-label-leader" d="M117 71H127 M117 110H184"/>
-                <text class="demo-secondary" x="111" y="76" text-anchor="end">上層 RDL</text>
-                <text class="demo-secondary" x="111" y="115" text-anchor="end">銅 TGV</text>
+                <path data-signal-route data-travel="3400" data-pulses="2" d="M157 63V71H199V166H151"/>
+                <path class="glass-label-leader" d="M105 71H112 M105 110H192"/>
+                <text class="demo-secondary" x="101" y="76" text-anchor="end">上層 RDL</text>
+                <text class="demo-secondary" x="101" y="115" text-anchor="end">銅 TGV</text>
               </g>
+              <path class="optics-waveguide" d="M337 101H313Q292 101 292 80V76"/>
               <g class="demo-optical">
-                <path data-signal-route data-travel="3400" data-pulses="2" d="M394 101H312Q291 101 291 80V63"/>
-                <path class="glass-label-leader" d="M375 82V90 M319 109V119"/>
-                <text class="demo-secondary" x="375" y="77" text-anchor="middle">光纖</text>
-                <text class="demo-secondary" x="319" y="135" text-anchor="middle">玻璃波導</text>
+                <path data-signal-route data-travel="3400" data-pulses="2" d="M391 101H313Q292 101 292 80V63"/>
+                <path class="glass-label-leader" d="M368 82V90 M313 109V119"/>
+                <text class="demo-secondary" x="368" y="77" text-anchor="middle">光纖</text>
+                <text class="demo-secondary" x="313" y="135" text-anchor="middle">玻璃波導</text>
               </g>
             </svg>
             <figcaption class="signal-demo-caption">中介層位於晶片與載板之間。電可由 RDL 與 TGV 接往載板，光則可從封裝邊緣沿玻璃波導耦合進 PIC。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></figcaption>
           </figure>
         </div>
+        <aside class="placement-term" aria-labelledby="placement-bga">
+          <h4 id="placement-bga">焊球接點與 BGA</h4>
+          <p>核心載板圖上的單顆圓形是焊球。採用球柵陣列封裝（BGA，Ball Grid Array）時，多顆焊球在封裝底部排成二維陣列，用來焊接到電路板。剖面只畫出其中一排。</p>
+        </aside>
       </section>
       <div class="optics-notes tgv-notes">
         <section class="surface optics-note" aria-labelledby="tgv-yield-title">
