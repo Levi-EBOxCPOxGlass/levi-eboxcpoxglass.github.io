@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-ebe3037cc61e.css">
-  <script defer src="site-a94898d626df.js"></script>
+  <link rel="stylesheet" href="site-e2e5b6fec1d1.css">
+  <script defer src="site-673064134e25.js"></script>
 </head>
 <body>
   <header class="top">
@@ -93,9 +93,9 @@
             <li>1271 nm</li><li>1291 nm</li><li>1311 nm</li><li>1331 nm</li>
           </ul>
           <figure class="signal-demo" aria-labelledby="fr4-demo-label">
-            <svg class="signal-demo-art optics-drawing fr4-drawing" viewBox="0 0 480 200" data-pulse-radius="3" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
+            <svg class="signal-demo-art optics-drawing fr4-drawing" viewBox="0 0 480 215" data-pulse-radius="3" role="img" aria-labelledby="fr4-demo-title fr4-demo-desc">
               <title id="fr4-demo-title">FR4 四波合波與解波</title>
-              <desc id="fr4-demo-desc">四條波長從左送入合波器，共用一芯單模光纖，在右端解波器分開。</desc>
+              <desc id="fr4-demo-desc">四個已調變的波長從左送入合波器，共用一芯單模光纖，在右端解波後分別送往光偵測器。</desc>
               <path class="optics-device-shell" d="M113 61H164L185 83V151L164 172H113L101 160V73Z"/>
               <path class="optics-device-shell" d="M367 61H316L295 83V151L316 172H367L379 160V73Z"/>
               <path class="optics-trace-detail" d="M117 66H162L176 81M363 66H318L304 81M111 166H158M369 166H322"/>
@@ -129,10 +129,12 @@
                 <circle class="optics-port" cx="105" cy="164" r="3.5"/><circle class="optics-port" cx="375" cy="164" r="3.5"/>
                 <text x="64" y="170" text-anchor="end">1331</text><text x="415" y="170">1331</text>
               </g>
-              <path class="optics-trace-detail" d="M118 187H362m0 0-7-4m7 4-7 4"/>
+              <text class="demo-secondary" x="82" y="205" text-anchor="middle">TX 調變後</text>
+              <path class="optics-trace-detail" d="M141 199H329m0 0-7-4m7 4-7 4"/>
+              <text class="demo-secondary" x="403" y="205" text-anchor="middle">RX 至光偵測</text>
             </svg>
             <figcaption class="signal-demo-caption">
-              <span id="fr4-demo-label">左側四路資料光合進同一芯光纖，右側按波長分回四路。顏色區分近紅外通道，波長單位為 nm。</span>
+              <span id="fr4-demo-label">左側四路資料光合進同一芯光纖，右側按波長分回四路。纖芯內的四色線代表四個波長，四路共用同一個纖芯。波長單位為 nm。</span>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
@@ -148,23 +150,36 @@
           <h3 id="external-laser-title">外置雷射如何供光？</h3>
           <p>外置雷射光源（ELS）先產生穩定的連續光（CW），經獨立的供光光纖送進光引擎。光子晶片（PIC）的調變器再依驅動電訊號改變光強，將資料送進發射光纖。<a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a><a class="ref" href="#ref-4" aria-label="資料來源 4">[4]</a></p>
           <figure class="signal-demo" aria-labelledby="laser-demo-label">
-            <svg class="signal-demo-art" viewBox="0 0 480 244" role="img" aria-labelledby="laser-demo-title laser-demo-desc">
-              <title id="laser-demo-title">外置雷射與調變器的光電路徑</title>
-              <desc id="laser-demo-desc">金色連續光和紫色電訊號同時進入調變器；調變後，綠色資料光從右邊送出。</desc>
-              <rect class="demo-device" x="18" y="33" width="122" height="62" rx="10"/>
-              <rect class="demo-device" x="18" y="150" width="122" height="62" rx="10"/>
-              <rect class="demo-device demo-photonic" x="236" y="76" width="104" height="94" rx="10"/>
-              <text x="79" y="60" text-anchor="middle">外置雷射</text>
-              <text class="demo-secondary" x="79" y="82" text-anchor="middle">連續光 CW</text>
-              <text x="79" y="177" text-anchor="middle">電子晶片</text>
-              <text class="demo-secondary" x="79" y="199" text-anchor="middle">EIC 驅動</text>
-              <text x="288" y="115" text-anchor="middle">調變器</text>
-              <text class="demo-secondary" x="288" y="140" text-anchor="middle">PIC</text>
-              <g class="demo-cw"><path data-signal-route data-travel="1800" data-pulses="3" d="M140 64H193Q206 64 206 77V91Q206 104 219 104H234"/></g>
-              <g class="demo-electric"><path data-signal-route data-travel="1800" data-delay="250" data-pulses="2" d="M140 181H193Q206 181 206 168V154Q206 141 219 141H234"/></g>
+            <svg class="signal-demo-art optics-drawing oe-tx" viewBox="0 0 520 250" data-pulse-radius="3" role="img" aria-labelledby="laser-demo-title laser-demo-desc">
+              <title id="laser-demo-title">外置雷射供光與光引擎發射路徑</title>
+              <desc id="laser-demo-desc">外置雷射的連續光沿獨立供光光纖進入 PIC。交換 ASIC 的資料經 EIC 驅動 PIC 上的調變器，調變後由發射光纖送出。</desc>
+              <rect class="oe-boundary" x="167" y="75" width="224" height="155" rx="9"/>
+              <rect class="oe-heading-back" x="183" y="61" width="192" height="28" rx="4"/>
+              <text x="279" y="81" text-anchor="middle">光引擎 OE · TX</text>
+              <rect class="demo-device" x="12" y="23" width="115" height="56" rx="6"/>
+              <text x="69" y="43" text-anchor="middle">外置雷射</text>
+              <text class="demo-secondary" x="69" y="70" text-anchor="middle">ELS</text>
+              <rect class="demo-device" x="12" y="165" width="115" height="54" rx="6"/>
+              <text x="69" y="197" text-anchor="middle">交換 ASIC</text>
+              <rect class="demo-device" x="180" y="165" width="88" height="54" rx="5"/>
+              <text x="224" y="184" text-anchor="middle">EIC</text>
+              <text class="demo-secondary" x="224" y="212" text-anchor="middle">驅動器</text>
+              <rect class="demo-photonic" x="289" y="99" width="89" height="107" rx="5"/>
+              <text x="333" y="124" text-anchor="middle">PIC</text>
+              <rect class="oe-detector" x="302" y="143" width="63" height="30" rx="5"/>
+              <text class="demo-secondary" x="333" y="164" text-anchor="middle">調變器</text>
+              <rect class="demo-fiber" x="388" y="151" width="119" height="14" rx="7"/>
+              <g class="demo-cw">
+                <text class="demo-secondary" x="223" y="122" text-anchor="middle">CW 供光光纖</text>
+                <path data-signal-route data-travel="1650" data-pulses="1" d="M127 51H148Q158 51 158 61V124Q158 135 169 135H276Q286 135 286 145V149Q286 158 295 158H302"/>
+              </g>
+              <g class="demo-electric">
+                <path data-signal-route data-travel="800" data-pulses="1" d="M127 192H180"/>
+                <path data-signal-route data-travel="850" data-delay="800" data-pulses="1" d="M268 192H333V173"/>
+              </g>
               <g class="demo-optical">
-                <path data-signal-route data-travel="2200" data-delay="2100" data-pulses="3" d="M341 123H460"/>
-                <text x="400" y="101" text-anchor="middle">資料光</text>
+                <path data-signal-route data-travel="1400" data-delay="1650" data-pulses="1" d="M365 158H501"/>
+                <text class="demo-secondary" x="448" y="140" text-anchor="middle">TX 發射光纖</text>
               </g>
             </svg>
             <figcaption class="signal-demo-caption">
@@ -195,49 +210,85 @@
         <h4 id="glass-signal-title" class="reference-heading">同一片玻璃裡，光和電怎麼走？</h4>
         <figure class="signal-demo" aria-labelledby="glass-demo-label">
           <div class="reference-art">
-            <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 0 680 252" role="img" aria-labelledby="glass-demo-title glass-demo-desc">
-              <title id="glass-demo-title">玻璃中介層的電性通孔與光波導剖面</title>
-              <desc id="glass-demo-desc">左側紫色電訊號由 ASIC 經上層重佈線、銅 TGV 和下層重佈線到封裝接點。右側綠色資料光由光纖沿玻璃波導進入 PIC。</desc>
-              <path class="optics-metal-side" d="M148 22L157 15H270L272 22ZM373 22L382 15H495L497 22Z"/>
-              <rect class="demo-device" x="148" y="19" width="124" height="38" rx="8"/>
-              <rect class="demo-device demo-photonic" x="373" y="19" width="124" height="38" rx="8"/>
-              <text x="210" y="45" text-anchor="middle">ASIC</text>
-              <text x="435" y="45" text-anchor="middle">PIC</text>
-              <path class="optics-glass-edge" d="M525 82L538 74V188L525 201Z"/>
-              <rect class="demo-glass" x="138" y="82" width="387" height="113" rx="8"/>
-              <path class="optics-trace-detail" d="M147 89H517M147 187H517M147 192H517"/>
-              <text class="demo-secondary" x="365" y="179" text-anchor="middle">玻璃中介層</text>
-              <rect class="demo-copper" x="170" y="63" width="120" height="11" rx="3"/>
-              <rect class="demo-copper" x="271" y="199" width="72" height="11" rx="3"/>
-              <path class="demo-copper" d="M271 74H290L287 138L290 199H271L274 138Z"/>
-              <path class="optics-trace-detail" d="M176 65H285M276 201H337"/>
-              <rect class="demo-pad" x="303" y="229" width="78" height="11" rx="4"/>
-              <rect class="demo-fiber" x="525" y="126" width="134" height="24" rx="12"/>
-              <path class="demo-guide" d="M525 138H470Q435 138 435 108V82"/>
-              <path class="demo-link" d="M435 82V57"/>
-              <g class="demo-electric"><path data-signal-route data-travel="4100" data-pulses="2" d="M210 57V68H281V204H339V229"/></g>
-              <g class="demo-optical"><path data-signal-route data-travel="4100" data-delay="250" data-pulses="2" d="M653 138H470Q435 138 435 108V57"/></g>
-              <g class="demo-electric">
-                <path class="glass-label-leader" d="M108 68H170 M108 132H270 M108 204H271 M108 234H303"/>
-                <text class="demo-secondary" x="100" y="73" text-anchor="end">上層 RDL</text>
-                <text class="demo-secondary" x="100" y="137" text-anchor="end">銅 TGV</text>
-                <text class="demo-secondary" x="100" y="209" text-anchor="end">下層 RDL</text>
-                <text class="demo-secondary" x="100" y="239" text-anchor="end">封裝接點</text>
-              </g>
+            <svg class="signal-demo-art optics-drawing glass-callout-diagram oe-drawing" viewBox="0 0 800 282" role="img" aria-labelledby="glass-demo-title glass-demo-desc" data-pulse-radius="4">
+              <title id="glass-demo-title">玻璃中介層與光引擎的接收端剖面</title>
+              <desc id="glass-demo-desc">光引擎包含矽光子晶片 PIC 和電子晶片 EIC。右側光纖由光纖陣列單元 FAU 定位，資料光經玻璃波導耦合進 PIC，由光偵測器轉成電流，再經 EIC 的跨阻放大器 TIA 和短距電互連送到交換 ASIC。左側另畫一條上下重佈線與銅 TGV 組成的供電路徑。</desc>
+
+              <!-- Glass interposer and electrical connection to the package substrate -->
+              <path class="optics-glass-edge" d="M652 157l12-8v79l-12 10Z"/>
+              <rect class="demo-glass" x="126" y="157" width="526" height="81" rx="5"/>
+              <rect class="demo-device" x="126" y="141" width="526" height="16" rx="3"/>
+              <rect class="demo-device" x="126" y="238" width="526" height="7" rx="2"/>
+              <rect class="demo-device" x="126" y="245" width="526" height="23" rx="4"/>
+              <path class="optics-trace-detail" d="M132 165H646M132 231H646"/>
+              <path class="oe-supply" d="M178 124v24h-22m22 0h17v90h50v7"/>
+              <path class="demo-copper" d="M186 157h18l-3 39 3 42h-18l3-42Z"/>
+              <path class="oe-supply" d="M195 151v87h50v7"/>
+              <rect class="demo-copper" x="235" y="242" width="20" height="7" rx="2"/>
+              <path class="demo-copper" d="M150 144h50v8h-50zM188 235h62v6h-62z"/>
+
+              <!-- The dashed outline groups the receiver dies within the optical engine. -->
+              <rect class="oe-boundary" x="306" y="26" width="329" height="113" rx="9"/>
+              <rect class="oe-heading-back" x="345" y="13" width="251" height="25" rx="5"/>
+              <text x="470" y="32" text-anchor="middle">光引擎 OE · 接收端 RX</text>
+              <rect class="demo-device" x="150" y="78" width="118" height="46" rx="5"/>
+              <text x="209" y="107" text-anchor="middle">交換 ASIC</text>
+
+              <rect class="demo-device" x="324" y="90" width="112" height="34" rx="4"/>
+              <text class="demo-secondary" x="380" y="78" text-anchor="middle">EIC 電子晶片</text>
+              <text class="demo-secondary" x="380" y="113" text-anchor="middle">TIA</text>
+
+              <path class="oe-die-base" d="M459 114h156v10H459Z"/>
+              <rect class="demo-photonic" x="459" y="92" width="156" height="22" rx="3"/>
+              <text class="demo-secondary" x="538" y="78" text-anchor="middle">PIC 矽光子晶片</text>
+              <path class="demo-copper" d="M213 124h8v11h-8zM248 124h8v11h-8zM347 124h8v11h-8zM408 124h8v11h-8zM472 124h8v11h-8zM550 124h8v11h-8z"/>
+              <rect class="oe-detector" x="501" y="97" width="21" height="13" rx="2"/>
+              <text class="oe-small" x="655" y="77">光偵測器</text>
+              <path class="oe-leader" d="M648 72h-17l-12 14h-93l-10 10"/>
+
+              <!-- Fiber, its alignment block, and the optical transition into the PIC. -->
+              <rect class="demo-fiber" x="661" y="161" width="69" height="37" rx="5"/>
+              <rect class="demo-fiber" x="726" y="171" width="62" height="17" rx="8"/>
+              <path class="optics-waveguide" d="M653 179H608Q587 179 587 159V149M587 115V104H522"/>
               <g class="demo-optical">
-                <path class="glass-label-leader" d="M592 115V126 M545 174H474V147"/>
-                <text class="demo-secondary" x="592" y="111" text-anchor="middle">光纖</text>
-                <text class="demo-secondary" x="553" y="179">玻璃波導</text>
+                <path data-signal-route data-travel="1900" data-pulses="1" d="M781 179H608Q587 179 587 159V104H522" stroke-opacity="0"/>
+                <path d="M781 179H608Q587 179 587 159V149M587 115V104H522" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                <path d="M587 149V115" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
+                <text class="oe-small" x="653" y="115">垂直耦合</text>
+                <path class="glass-label-leader" d="M646 110h-20l-34 29"/>
+                <text class="oe-small" x="587" y="209" text-anchor="middle">玻璃波導</text>
+                <path class="glass-label-leader" d="M607 186v8"/>
+                <text class="oe-small" x="695" y="150" text-anchor="middle">FAU</text>
+                <text class="oe-small" x="759" y="214" text-anchor="middle">光纖</text>
+                <path class="glass-label-leader" d="M758 191v8"/>
               </g>
+
+              <!-- Receive data crosses the upper RDL. The TGV is on a separate net. -->
+              <path class="oe-short-rdl" d="M511 109H476V147H412V124M351 124v23h-99v-23"/>
+              <g class="demo-electric">
+                <path data-signal-route data-travel="830" data-delay="1900" data-pulses="1" d="M511 109H476V147H412V124"/>
+                <path data-signal-route data-travel="830" data-delay="2730" data-pulses="1" d="M351 124v23h-99v-23"/>
+                <text class="oe-small" x="304" y="177" text-anchor="middle">短距電互連</text>
+                <path class="glass-label-leader" d="M304 153v9"/>
+              </g>
+              <g class="oe-supply-labels">
+                <text class="oe-small" x="112" y="152" text-anchor="end">上層 RDL</text>
+                <text class="oe-small" x="112" y="198" text-anchor="end">銅 TGV</text>
+                <text class="oe-small" x="112" y="243" text-anchor="end">下層 RDL</text>
+                <path class="oe-leader" d="M117 147h31m-31 46h67m-67 45h69"/>
+              </g>
+              <text x="397" y="224" text-anchor="middle">玻璃中介層</text>
+              <text class="oe-small" x="397" y="263" text-anchor="middle">封裝載板</text>
             </svg>
           </div>
           <figcaption class="signal-demo-caption">
-            <span id="glass-demo-label">紫色是 ASIC 電路上的電訊號。綠色是從光纖接收、已帶有資料的光訊號。</span>
+            <span id="glass-demo-label">採並排晶粒的接收端剖面示意，元件與間距未按比例繪製。綠色為資料光，紫色為接收電訊號，銅色為獨立的供電路徑。</span>
           </figcaption>
         </figure>
         <dl class="schematic-facts glass-signal-legend">
-          <div><dt class="demo-electric">紫色・電訊號</dt><dd>以 ASIC 送出的電壓變化為例，沿上層銅重佈線（RDL）走到金屬化 TGV，垂直穿過玻璃，再由下層 RDL 接到封裝接點。</dd></div>
-          <div><dt class="demo-optical">綠色・資料光</dt><dd>以接收端為例，資料已在上游調變到光上。光從右側光纖進入玻璃波導，由折射率較高的區域引導，再耦合進光子晶片（PIC），由光偵測器轉回電訊號。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
+          <div><dt class="demo-optical">光路與耦合</dt><dd>光纖陣列單元（FAU）固定光纖端面，使資料光對準玻璃波導。光再由玻璃波導耦合進 PIC 的晶片波導，送往光偵測器。圖中以垂直轉接示意，實作也可依封裝採用端面耦合。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-36" aria-label="資料來源 36">[36]</a></dd></div>
+          <div><dt class="demo-electric">光引擎與電路</dt><dd>光引擎（OE）在這個例子裡包含矽光子晶片（PIC）和電子晶片（EIC）。PIC 的光偵測器將光轉成電流，EIC 的跨阻放大器（TIA）把電流轉成電壓，接收訊號再經短距電互連送到交換 ASIC。<a href="#external-laser" class="study-link">看發射端如何調變與出光</a><a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a></dd></div>
+          <div><dt>供電與 TGV</dt><dd>玻璃通孔（TGV）金屬化後，可連接上下層重佈線（RDL）。圖中用它把載板供電接到 ASIC。同一類通孔也可依設計承載接地或其他電訊號。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
         </dl>
       </section>
       <section class="placement-overview" aria-labelledby="tgv-placement-title">
@@ -272,7 +323,7 @@
           <figure class="signal-demo placement-demo" aria-labelledby="placement-core-title">
             <h4 id="placement-core-title">玻璃核心載板</h4>
             <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 14 420 182" role="img" aria-labelledby="placement-core-desc">
-              <title id="placement-core-desc">玻璃核心在封裝載板內，紫色電路沿上層佈線、銅 TGV、下層佈線通往焊球接點</title>
+              <title id="placement-core-desc">玻璃核心在封裝載板內，紫色電路由上層佈線經 ABF 增層微孔、銅 TGV 和下層佈線通往焊球接點</title>
               <rect class="demo-device" x="112" y="32" width="225" height="32" rx="5"/>
               <path class="optics-trace-detail" d="M120 40H328M120 57H328"/>
               <path class="optics-glass-edge" d="M337 63L348 55V126L337 141Z"/>
@@ -282,6 +333,10 @@
               <rect class="demo-copper" x="190" y="64" width="17" height="68" rx="3"/>
               <rect class="demo-device" x="112" y="132" width="225" height="32" rx="5"/>
               <path class="optics-trace-detail" d="M120 138H328M120 157H328"/>
+              <path class="demo-copper" d="M191 48h16l-3 16h-10zm3 84h10l3 16h-16z"/>
+              <text class="demo-secondary" x="360" y="53">ABF</text>
+              <text class="demo-secondary" x="360" y="153">ABF</text>
+              <path class="placement-guide" d="M337 48h17M337 148h17"/>
               <circle class="demo-copper" cx="145" cy="177" r="9"/><circle class="demo-copper" cx="196" cy="177" r="9"/>
               <circle class="demo-copper" cx="248" cy="177" r="9"/><circle class="demo-copper" cx="299" cy="177" r="9"/>
               <g class="demo-electric">
@@ -293,18 +348,22 @@
                 <text class="demo-secondary" x="101" y="182" text-anchor="end">焊球接點</text>
               </g>
             </svg>
-            <figcaption class="signal-demo-caption">玻璃是載板的永久核心。金屬化 TGV 把上下層佈線接起來，依設計可傳送電源、接地或電訊號。上下佈線可配置在 ABF 等介電增層上，透過微孔接到 TGV。<a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></figcaption>
+            <figcaption class="signal-demo-caption">玻璃是載板的永久核心。金屬化 TGV 把上下層佈線接起來，依設計可傳送電源、接地或電訊號。圖中的上下 ABF 介電增層各有一個金屬微孔，把佈線接到 TGV。<a class="ref" href="#ref-21" aria-label="資料來源 21">[21]</a></figcaption>
           </figure>
 
           <figure class="signal-demo placement-demo" aria-labelledby="placement-interposer-title">
             <h4 id="placement-interposer-title">玻璃中介層</h4>
-            <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 14 420 182" role="img" aria-labelledby="placement-interposer-desc">
-              <title id="placement-interposer-desc">ASIC 和 PIC 位於玻璃中介層上。紫色電路經 RDL 和 TGV 通往載板，綠色光由邊緣光纖經波導耦合進 PIC。</title>
-              <path class="optics-metal-side" d="M112 29L122 21H200L202 26H112ZM247 29L257 21H335L337 26H247Z"/>
-              <rect class="demo-device" x="112" y="25" width="90" height="38" rx="6"/>
-              <rect class="demo-photonic demo-device" x="247" y="25" width="90" height="38" rx="6"/>
-              <text x="157" y="50" text-anchor="middle">ASIC</text>
-              <text x="292" y="50" text-anchor="middle">PIC</text>
+            <svg class="signal-demo-art optics-drawing glass-callout-diagram" viewBox="0 7 420 189" role="img" aria-labelledby="placement-interposer-desc">
+              <title id="placement-interposer-desc">交換 ASIC 和光引擎位於玻璃中介層上。紫色電路經 RDL 和 TGV 通往載板，綠色光由邊緣光纖經波導耦合進光引擎內的 PIC。</title>
+              <path class="optics-metal-side" d="M112 29L122 21H187L189 26H112Z"/>
+              <rect class="demo-device" x="112" y="25" width="77" height="38" rx="6"/>
+              <rect class="oe-boundary" x="193" y="19" width="148" height="47" rx="6"/>
+              <text x="150" y="50" text-anchor="middle">ASIC</text>
+              <text class="demo-secondary" x="267" y="31" text-anchor="middle">光引擎 OE</text>
+              <rect class="demo-device" x="202" y="41" width="52" height="22" rx="3"/>
+              <rect class="demo-photonic" x="263" y="41" width="65" height="22" rx="3"/>
+              <text class="demo-secondary" x="228" y="59" text-anchor="middle">EIC</text>
+              <text class="demo-secondary" x="296" y="59" text-anchor="middle">PIC</text>
               <rect class="demo-copper" x="112" y="66" width="94" height="10" rx="2"/>
               <path class="optics-glass-edge" d="M337 76L349 69V135L337 148Z"/>
               <rect class="demo-glass" x="112" y="76" width="225" height="67" rx="4"/>
@@ -315,7 +374,7 @@
               <path class="optics-trace-detail" d="M120 154H328M120 178H328"/>
               <text x="270" y="172" text-anchor="middle">封裝載板</text>
               <g class="demo-electric">
-                <path data-signal-route data-travel="3400" data-pulses="2" d="M157 63V71H199V166H151"/>
+                <path data-signal-route data-travel="3400" data-pulses="2" d="M150 63V71H199V166H151"/>
                 <path class="glass-label-leader" d="M105 71H112 M105 110H192"/>
                 <text class="demo-secondary" x="101" y="76" text-anchor="end">上層 RDL</text>
                 <text class="demo-secondary" x="101" y="115" text-anchor="end">銅 TGV</text>
@@ -328,7 +387,7 @@
                 <text class="demo-secondary" x="313" y="135" text-anchor="middle">玻璃波導</text>
               </g>
             </svg>
-            <figcaption class="signal-demo-caption">中介層位於晶片與載板之間。電可由 RDL 與 TGV 接往載板，光則可從封裝邊緣沿玻璃波導耦合進 PIC。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></figcaption>
+            <figcaption class="signal-demo-caption">中介層位於晶片與載板之間。電可由 RDL 與 TGV 接往載板，光則可從封裝邊緣沿玻璃波導耦合進光引擎（OE）內的 PIC。<a href="#glass-signal" class="study-link">看光引擎剖面</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></figcaption>
           </figure>
         </div>
         <aside class="placement-term" aria-labelledby="placement-bga">
