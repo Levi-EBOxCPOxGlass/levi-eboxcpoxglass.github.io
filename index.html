@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-e2e5b6fec1d1.css">
-  <script defer src="site-673064134e25.js"></script>
+  <link rel="stylesheet" href="site-0733e21a395f.css">
+  <script defer src="site-b9e8ecfc921c.js"></script>
 </head>
 <body>
   <header class="top">
@@ -63,7 +63,7 @@
         <div class="diagram-key tour-key"><span class="scene-indicator">目前訊號<span class="scene-dot" aria-hidden="true"></span><strong id="signalState">電訊號</strong></span><span class="legend-item electric-key">電訊號</span><span class="legend-item light-key">資料光</span><span class="legend-item laser-key">雷射供光</span><span class="legend-item option-key">選配示意</span></div>
         <div id="tourSteps" class="tour-steps" role="group" aria-label="跳到任一步驟"></div>
       </div>
-      <p class="tour-evidence">Bailly 公開規格包含 BFC、面板雙工 LC 光纖接頭與外置雷射。圖中晶片剖面是教學重繪，玻璃 TGV 和機櫃配線的 EBO 為獨立構型示例。<span id="tourRefs"></span></p>
+      <p class="tour-evidence">Bailly 公開規格包含 BFC、面板雙工 LC 光纖接頭與外置雷射。圖中追蹤一個 400G 埠的單向資料。光引擎內部以通用的 EIC 與 PIC 分工示意，玻璃 TGV 和配線 EBO 是獨立構型範例。<span id="tourRefs"></span></p>
     </section>
 
     <section id="system" class="wrap system" aria-labelledby="system-title">
@@ -82,6 +82,7 @@
         </aside>
       </div>
       <div class="detail" id="componentDetail" aria-live="polite"></div>
+      <p class="package-reading">交換 ASIC 與光引擎（OE）共用封裝載板。模型用相鄰的 EIC 與 PIC 示意光引擎，面板接頭與外置雷射屬於機箱層級。<a href="#glass-signal" class="study-link">看光引擎接收端剖面</a></p>
       <div id="engineNotes" class="technical-grid"></div>
       <div class="subhead"><h3>同一座封裝，四種工程視角</h3><p>切換電、光、熱或測試，看工程師在哪裡量測、要控制什麼。</p></div>
       <div id="cpoEngineering" class="schematic-panel surface"></div>
@@ -413,7 +414,7 @@
           <p>這是光電共基板的研究構型。導覽裡的 Bailly 採用何種基板，現有引用的原廠資料未揭露。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a></p>
         </section>
       </div>
-      <div class="subhead"><h3>看光怎麼離開晶片</h3><p>換一種耦合方式，光路、光纖方向與裝配工序也會改變。</p></div>
+      <div class="subhead" id="chip-coupling"><h3>看光怎麼離開晶片</h3><p>換一種耦合方式，光路、光纖方向與裝配工序也會改變。</p></div>
       <div class="diagram-card surface optics-reference">
         <div class="diagram-toolbar"><div class="segments" id="couplingModes" role="group" aria-label="選擇晶片耦合方式"></div></div>
         <div id="couplingDiagram" class="engineering-diagram reference-art"></div>
