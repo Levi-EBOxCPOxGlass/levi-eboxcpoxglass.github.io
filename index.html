@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-0733e21a395f.css">
-  <script defer src="site-3fe9867920b8.js"></script>
+  <link rel="stylesheet" href="site-326438d9a968.css">
+  <script defer src="site-d86a9470e105.js"></script>
 </head>
 <body>
   <header class="top">
@@ -143,6 +143,16 @@
             <div><dt>接收端</dt><dd>解波器分出四路，光偵測器將光強變化轉為電流，再由跨阻放大器（TIA）轉成電壓。</dd></div>
             <div><dt>鏈路設計</dt><dd>FR4 的標準單模鏈路最遠 2 km。接頭、光纖和耦合介面的損耗都會消耗功率預算，驗收要逐波長看。<a class="ref" href="#ref-47" aria-label="資料來源 47">[47]</a><a class="ref" href="#ref-48" aria-label="資料來源 48">[48]</a></dd></div>
           </dl>
+          <div id="fr4-dsp" class="dsp-example" aria-labelledby="fr4-dsp-title">
+            <h4 id="fr4-dsp-title">解波之後 · 單一波長的接收示例</h4>
+            <ol class="dsp-flow">
+              <li><strong>光偵測器</strong><small>光轉成電流</small></li>
+              <li><strong>TIA</strong><small>電流轉電壓</small></li>
+              <li><strong>ADC</strong><small>取樣數位化</small></li>
+              <li><strong>DSP</strong><small>等化與判決</small></li>
+            </ol>
+            <p>這是採 ADC 與數位訊號處理器（DSP）的接收實作。DSP 補償波形失真，辨識 PAM4 的四個符號電平。等化與重定時可由模組或主機端分工。FEC 負責後續的錯誤更正。<a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a><a class="ref" href="#ref-47" aria-label="資料來源 47">[47]</a></p>
+          </div>
           <h4 id="duplex-lc">雙工 LC 光纖接頭</h4>
           <p>LC 是小型光纖接頭。雙工 LC 把兩芯並排，一芯發射（TX）、一芯接收（RX），安裝時要讓一端的 TX 接到對端的 RX。Bailly 在前面板使用這種接頭。<a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a><a class="ref" href="#ref-47" aria-label="資料來源 47">[47]</a></p>
           <a class="study-link" href="#glass">看晶片出纖與玻璃耦合</a>
@@ -153,7 +163,7 @@
           <figure class="signal-demo" aria-labelledby="laser-demo-label">
             <svg class="signal-demo-art optics-drawing oe-tx" viewBox="0 0 520 250" data-pulse-radius="3" role="img" aria-labelledby="laser-demo-title laser-demo-desc">
               <title id="laser-demo-title">外置雷射供光與光引擎發射路徑</title>
-              <desc id="laser-demo-desc">外置雷射的連續光沿獨立供光光纖進入 PIC。交換 ASIC 的資料經 EIC 驅動 PIC 上的調變器，調變後由發射光纖送出。</desc>
+              <desc id="laser-demo-desc">外置雷射的連續光沿獨立供光光纖進入 PIC。交換 ASIC 的資料經 EIC 驅動 PIC 上的調變器，調變後經 FAU 對準的發射光纖送出。</desc>
               <rect class="oe-boundary" x="167" y="75" width="224" height="155" rx="9"/>
               <rect class="oe-heading-back" x="183" y="61" width="192" height="28" rx="4"/>
               <text x="279" y="81" text-anchor="middle">光引擎 OE · TX</text>
@@ -170,6 +180,9 @@
               <rect class="oe-detector" x="302" y="143" width="63" height="30" rx="5"/>
               <text class="demo-secondary" x="333" y="164" text-anchor="middle">調變器</text>
               <rect class="demo-fiber" x="388" y="151" width="119" height="14" rx="7"/>
+              <rect class="demo-photonic" x="389" y="142" width="32" height="32" rx="5"/>
+              <path class="glass-label-leader demo-optical" d="M405 175V185"/>
+              <text class="demo-secondary demo-optical" x="405" y="204" text-anchor="middle">FAU</text>
               <g class="demo-cw">
                 <text class="demo-secondary" x="223" y="122" text-anchor="middle">CW 供光光纖</text>
                 <path data-signal-route data-travel="1650" data-pulses="1" d="M127 51H148Q158 51 158 61V124Q158 135 169 135H276Q286 135 286 145V149Q286 158 295 158H302"/>
@@ -180,11 +193,11 @@
               </g>
               <g class="demo-optical">
                 <path data-signal-route data-travel="1400" data-delay="1650" data-pulses="1" d="M365 158H501"/>
-                <text class="demo-secondary" x="448" y="140" text-anchor="middle">TX 發射光纖</text>
+                <text class="demo-secondary" x="461" y="135" text-anchor="middle">TX 發射光纖</text>
               </g>
             </svg>
             <figcaption class="signal-demo-caption">
-              <span id="laser-demo-label">金色連續光提供光源，紫色電訊號帶入資料，綠色是調變後送出的資料光。</span>
+              <span id="laser-demo-label">金色連續光提供光源，紫色電訊號帶入資料，綠色是調變後的資料光。FAU 讓發射光纖對準晶片耦合器。</span>
             </figcaption>
           </figure>
           <dl class="schematic-facts">
@@ -259,7 +272,7 @@
                 <path class="glass-label-leader" d="M646 110h-20l-34 29"/>
                 <text class="oe-small" x="587" y="209" text-anchor="middle">玻璃波導</text>
                 <path class="glass-label-leader" d="M607 186v8"/>
-                <text class="oe-small" x="695" y="150" text-anchor="middle">FAU</text>
+                <text class="oe-small" x="715" y="150" text-anchor="middle">FAU 光纖定位</text>
                 <text class="oe-small" x="759" y="214" text-anchor="middle">光纖</text>
                 <path class="glass-label-leader" d="M758 191v8"/>
               </g>
@@ -288,7 +301,7 @@
         </figure>
         <dl class="schematic-facts glass-signal-legend">
           <div><dt class="demo-optical">光路與耦合</dt><dd>光纖陣列單元（FAU）固定光纖端面，使資料光對準玻璃波導。光再由玻璃波導耦合進 PIC 的晶片波導，送往光偵測器。圖中以垂直轉接示意，實作也可依封裝採用端面耦合。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-36" aria-label="資料來源 36">[36]</a></dd></div>
-          <div><dt class="demo-electric">光引擎與電路</dt><dd>光引擎（OE）在這個例子裡包含矽光子晶片（PIC）和電子晶片（EIC）。PIC 的光偵測器將光轉成電流，EIC 的跨阻放大器（TIA）把電流轉成電壓，接收訊號再經短距電互連送到交換 ASIC。<a href="#external-laser" class="study-link">看發射端如何調變與出光</a><a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a></dd></div>
+          <div><dt class="demo-electric">光引擎與電路</dt><dd>光引擎（OE）在這個例子裡包含矽光子晶片（PIC）和電子晶片（EIC）。PIC 的光偵測器將光轉成電流，EIC 的跨阻放大器（TIA）把電流轉成電壓，接收訊號再經短距電互連送到交換 ASIC。<a href="#fr4-dsp" class="study-link">看接收端 DSP 的位置</a>　<a href="#external-laser" class="study-link">看發射端如何調變與出光</a><a class="ref" href="#ref-3" aria-label="資料來源 3">[3]</a></dd></div>
           <div><dt>供電與 TGV</dt><dd>玻璃通孔（TGV）金屬化後，可連接上下層重佈線（RDL）。圖中用它把載板供電接到 ASIC。同一類通孔也可依設計承載接地或其他電訊號。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
         </dl>
       </section>
