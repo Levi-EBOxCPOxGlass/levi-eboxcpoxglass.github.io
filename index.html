@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#212124">
-  <meta name="description" content="可旋轉的 CPO 封裝模型、EBO 擴束實驗與矽光子產業供應鏈。">
+  <meta name="description" content="從 CPO 封裝拆解、玻璃 FAU 結構、EC 與 GC 耦合動畫，到 TGV 製程、EBO 擴束實驗及矽光子供應鏈。">
   <title>光互連產業</title>
   
   
@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-60eacb43df30.css">
-  <script defer src="site-2b68fa522884.js"></script>
+  <link rel="stylesheet" href="site-fe401951b23b.css">
+  <script defer src="site-bf2428cbc28c.js"></script>
 </head>
 <body>
   <header class="top">
@@ -212,9 +212,12 @@
     </section>
 
     <section id="glass" class="wrap section" aria-labelledby="glass-title">
-      <div class="section-head"><div><p class="eyebrow">MATERIALS &amp; COUPLING</p><h2 id="glass-title">玻璃在 CPO 裡做什麼？</h2></div><p>切換三種玻璃用途，比較 FAU 與微光學、玻璃內的光波導，以及以電互連為主的玻璃核心載板。</p></div>
-      <div class="diagram-card surface optics-reference">
-        <div class="diagram-toolbar"><div class="segments" id="glassModes" role="group" aria-label="玻璃技術用途"></div></div>
+      <div class="section-head"><div><p class="eyebrow">MATERIALS &amp; COUPLING</p><h2 id="glass-title">玻璃在 CPO 裡做什麼？</h2></div><p>從固定光纖的 V 溝開始，看玻璃如何轉向光束、引導光傳輸，以及支撐封裝內的電路。</p></div>
+      <div id="fau-array" class="diagram-card surface optics-reference">
+        <div class="diagram-toolbar">
+          <div class="segments" id="glassModes" role="group" aria-label="玻璃技術用途"></div>
+          <button type="button" id="fauToggle" aria-controls="glassDiagram">組合 FAU</button>
+        </div>
         <div id="glassDiagram" class="engineering-diagram reference-art"></div>
         <div id="glassDetail" class="diagram-information" aria-live="polite"></div>
       </div>
@@ -427,16 +430,52 @@
           <p>這是光電共基板的研究構型。導覽裡的 Bailly 採用何種基板，現有引用的原廠資料未揭露。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a></p>
         </section>
       </div>
-      <div class="subhead" id="chip-coupling"><h3>看光怎麼離開晶片</h3><p>看光從晶片側邊或表面出射，再比較光纖直接對準與水平折轉的裝法。</p></div>
+      <div class="subhead" id="chip-coupling">
+        <h3>看光怎麼離開晶片</h3>
+        <p>光纖陣列單元（FAU）負責讓每根光纖對準光路。辨認 EC 和 GC 時，沿著綠線看光從光子晶片（PIC）的哪一面出來。</p>
+      </div>
       <div class="diagram-card surface optics-reference">
         <div class="diagram-toolbar"><div class="segments" id="couplingModes" role="group" aria-label="選擇晶片耦合方式"></div></div>
         <div id="couplingDiagram" class="engineering-diagram reference-art"></div>
         <div id="couplingDetail" class="diagram-information" aria-live="polite"></div>
-        <aside class="coupling-orientation" aria-label="耦合位置與光纖方向">
-          <p><strong>耦合位置</strong>　端面耦合由晶片側邊進出。表面光柵耦合則讓光穿過晶片上表面。</p>
-          <p><strong>光纖方向</strong>　端面直耦時光纖通常平行於晶片。表面光柵可讓光纖從上方直接對準，常見做法是略微傾斜。也可以把光纖水平放置，再用稜鏡或反射鏡折轉光路。精確法向的直耦需依光柵設計。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-18" aria-label="資料來源 18">[18]</a><a class="ref" href="#ref-36" aria-label="資料來源 36">[36]</a></p>
+        <aside class="coupling-orientation" aria-label="比較光纖方向">
+          <p><strong>光纖水平放，就一定是 EC 嗎？</strong>　切換「端面耦合」和「水平折轉」看看。兩張圖的光纖都水平放置，後者的光先從表面光柵向上出射，再經稜鏡轉向，仍屬於 GC。</p>
         </aside>
       </div>
+
+      <section id="gc-ec" class="coupling-compare surface" aria-labelledby="gc-ec-title">
+        <h4 id="gc-ec-title">EC 與 GC 怎麼選？</h4>
+        <p>EC FAU 與 GC FAU 的名稱來自它們搭配的晶片耦合器。比較損耗和對位公差時，應採相同波長、偏振及光纖規格。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-61" aria-label="資料來源 61">[61]</a><a class="ref" href="#ref-62" aria-label="資料來源 62">[62]</a></p>
+        <table aria-labelledby="gc-ec-title">
+          <colgroup><col class="aspect"><col><col></colgroup>
+          <thead><tr>
+            <th scope="col">比較項目</th>
+            <th scope="col">EC 端面耦合<span lang="en">Edge Coupler</span></th>
+            <th scope="col">GC 光柵耦合<span lang="en">Grating Coupler</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">出光位置</th><td>晶片側邊，沿晶片平面出射。</td><td>晶片表面，光向上或斜上方出射。</td></tr>
+            <tr><th scope="row">光學原理</th><td>讓晶片波導與光纖的模場重疊。</td><td>利用光柵繞射改變光的方向。</td></tr>
+            <tr><th scope="row">損耗與波段</th><td>通常損耗較低，工作波段較寬。</td><td>損耗對波長與角度較敏感，工作波段通常較窄。</td></tr>
+            <tr><th scope="row">封裝空間</th><td>出纖高度低，側邊須留組裝空間。</td><td>上方直耦要留高度，折轉可降低高度。</td></tr>
+            <tr><th scope="row">晶圓測試</th><td>切割前較難接近端面，可另設測試光柵。</td><td>可從上方探測，便於切割前篩選。</td></tr>
+            <tr><th scope="row">對位公差</th><td>模場小時，對橫向與高度偏移較敏感。</td><td>光斑大時橫向公差較寬，仍須控制角度。</td></tr>
+            <tr><th scope="row">玻璃元件</th><td>可用玻璃 V 溝定位光纖，端面需精密研磨。</td><td>也可用 V 溝，搭配稜鏡或微透鏡陣列。</td></tr>
+          </tbody>
+        </table>
+        <details id="coupling-cases">
+          <summary>為什麼不同廠商選擇不同的耦合方式？</summary>
+          <div class="coupling-examples">
+            <p>若要在切割前逐顆測試，GC 方便從晶圓上方探測。若封裝上方要留給散熱器，從側邊出纖的 EC 能省下上方空間。同一顆晶片也可以用 GC 測試，封裝後再由 EC 出纖。</p>
+            <dl>
+              <div><dt>imec<span>端面耦合研究</span></dt><dd>高密度光互連要把許多光纖排在有限的晶片邊緣。imec 的 EC 研究討論如何調整模場、縮小通道間距，同時保留組裝時的對位空間。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a></dd></div>
+              <div><dt>台積電 COUPE<span>平台公開資料</span></dt><dd>台積電說明如何以 SoIC 整合電子晶片與光子晶片。要判斷某款光引擎用 GC 或 EC，還要看 PIC 與光纖的介面圖。年報中的平台說明未列出兩者的採用比重。<a class="ref" href="#ref-10" aria-label="資料來源 10">[10]</a></dd></div>
+              <div><dt>大立光<span>技術方向待確認</span></dt><dd>大立光的業務涵蓋光學鏡頭模組與光電零組件。微透鏡和精密對位在兩種設計中都用得到。要確認大立光的 FAU 是否以 GC 為主，還需公司說明產品的耦合方式和開發重點。<a class="ref" href="#ref-63" aria-label="資料來源 63">[63]</a></dd></div>
+            </dl>
+            <a class="study-link" href="#optics-players">查看各家廠商的供應環節</a>
+          </div>
+        </details>
+      </section>
     </section>
 
     <section id="ebo" class="wrap section" aria-labelledby="ebo-title">
@@ -488,7 +527,7 @@
       <div id="chainTabs" class="chain-tabs" role="group" aria-label="供應鏈環節"></div>
       <div id="chainDetail" class="surface chain-detail" aria-live="polite"></div>
       <div id="industryNotes" class="technical-grid"></div>
-      <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示公開的產品、分工或技術階段。</p></div>
+      <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示公開的產品、分工或技術階段。<a class="study-link" href="#coupling-cases">看 GC 與 EC 的廠商案例</a></p></div>
       <div class="surface player-panel">
         <div id="playerFilters" class="segments" role="group" aria-label="按產業角色篩選"></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表">
