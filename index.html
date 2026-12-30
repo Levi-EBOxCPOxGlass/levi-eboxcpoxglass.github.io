@@ -17,13 +17,22 @@
   
   
   
-  <link rel="stylesheet" href="site-fe401951b23b.css">
-  <script defer src="site-bf2428cbc28c.js"></script>
+  <link rel="stylesheet" href="site-e52f9dbe374a.css">
+  <script defer src="site-f867c2f21747.js"></script>
 </head>
 <body>
   <header class="top">
-    <a href="#top" class="brand" aria-label="光互連產業首頁"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>光互連產業<small>PHOTONIC SYSTEMS</small></span></a>
-    <nav aria-label="內容導覽"><a href="#map">實機導覽</a><a href="#system">CPO 解剖</a><a href="#tgv">玻璃與 TGV</a><a href="#ebo">EBO 實驗</a><a href="#scale">五個 Scale</a><a href="#industry">供應鏈</a><a href="#market">市場</a></nav>
+    <a href="#top" class="brand" aria-label="光互連產業首頁"><span class="mark" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M5 7h4c7 0 5 9 13 9h5M5 25h4c7 0 5-9 13-9M5 16h14"/>
+        <circle cx="5" cy="7" r="2" fill="#efdbab"/><circle cx="5" cy="16" r="2" fill="#efdbab"/><circle cx="5" cy="25" r="2" fill="#efdbab"/>
+        <circle cx="26" cy="16" r="3" fill="#9aeace" stroke="#b6f4df"/>
+      </svg>
+    </span><span>光互連產業<small>PHOTONIC SYSTEMS</small></span></a>
+    <nav aria-label="內容導覽">
+      <a href="#map">封包導覽</a><a href="#system">CPO 解剖</a><a href="#glass">玻璃與 FAU</a><a href="#chip-coupling">EC 與 GC</a>
+      <a href="#ebo">EBO 擴束</a><a href="#architecture">互連架構</a><a href="#industry">供應鏈</a><a href="#market">市場</a>
+    </nav>
     <a class="top-source" href="#sources">資料來源</a>
   </header>
   <main id="top">
@@ -43,7 +52,7 @@
     <section class="intro wrap" aria-labelledby="headline">
       <div class="intro-lead"><p class="eyebrow"><span></span> BROADCOM BAILLY · 51.2 Tb/s</p><h1 id="headline">跟著一筆資料<br><span>走出 CPO 交換器</span></h1>
         <p>從 Tomahawk 5 交換晶片選出一個 400G 埠，跟著電訊號穿過封裝、變成四個波長的光，最後在另一座機櫃還原成資料。</p>
-        <a class="primary" href="#map">進入實機導覽</a><a class="secondary" href="#scale">比較五個擴展層級</a>
+        <a class="primary" href="#map">進入封包導覽</a><a class="secondary" href="#scale">比較五個擴展層級</a>
       </div>
       <div class="hero-case" aria-label="交換器公開規格">
         <div class="case-device" aria-hidden="true"><div class="device-roof"></div><div class="device-front"><div class="device-vents"></div><div class="device-ports"></div></div></div>
@@ -77,7 +86,7 @@
           <span class="model-note">概念示意 · 非比例繪製</span>
         </div>
         <aside class="inspector" aria-label="光路步驟">
-          <div class="inspector-head"><p class="eyebrow">SIGNAL TRACE</p><h3>追蹤訊號</h3><div class="segments" id="pathModes" role="group" aria-label="選擇訊號方向"><button data-mode="tx" aria-pressed="true">傳送 TX</button><button data-mode="rx" aria-pressed="false">接收 RX</button><button data-mode="laser" aria-pressed="false">供光 CW</button></div></div>
+          <div class="inspector-head"><p class="eyebrow">SIGNAL TRACE</p><h3>追蹤訊號</h3><div class="segments" id="pathModes" role="group" aria-label="選擇訊號方向"><button data-mode="tx" aria-pressed="true">傳送 TX</button><button data-mode="rx" aria-pressed="false">接收 RX</button><button data-mode="laser" aria-pressed="false">供光 CW</button></div><p class="trace-guide" id="traceGuide" aria-live="polite"></p></div>
           <div id="signalSteps" class="signal-steps" role="group" aria-label="元件步驟"></div>
         </aside>
       </div>
@@ -212,7 +221,7 @@
     </section>
 
     <section id="glass" class="wrap section" aria-labelledby="glass-title">
-      <div class="section-head"><div><p class="eyebrow">MATERIALS &amp; COUPLING</p><h2 id="glass-title">玻璃在 CPO 裡做什麼？</h2></div><p>從固定光纖的 V 溝開始，看玻璃如何轉向光束、引導光傳輸，以及支撐封裝內的電路。</p></div>
+      <div class="section-head"><div><p class="eyebrow">MATERIALS &amp; COUPLING</p><h2 id="glass-title">玻璃在 CPO 裡做什麼？</h2></div><p>從 FAU 的 V 溝看玻璃如何定位光纖，再看<a class="study-link" href="#tgv">玻璃通孔（TGV）</a>如何導電，以及<a class="study-link" href="#glass-signal">光和電如何共用一片玻璃</a>。</p></div>
       <div id="fau-array" class="diagram-card surface optics-reference">
         <div class="diagram-toolbar">
           <div class="segments" id="glassModes" role="group" aria-label="玻璃技術用途"></div>
@@ -464,22 +473,40 @@
           </tbody>
         </table>
         <details id="coupling-cases">
-          <summary>為什麼不同廠商選擇不同的耦合方式？</summary>
+          <summary>哪些廠商用 GC？哪些用 EC？</summary>
           <div class="coupling-examples">
-            <p>若要在切割前逐顆測試，GC 方便從晶圓上方探測。若封裝上方要留給散熱器，從側邊出纖的 EC 能省下上方空間。同一顆晶片也可以用 GC 測試，封裝後再由 EC 出纖。</p>
+            <p>看耦合方式，先找光從晶片哪裡進出。GC 在晶片表面排列光口，便於晶圓測試和多排對位。EC 從側邊出光，能把上方空間留給散熱器。同一顆晶片也能用 GC 測試、用 EC 出纖。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-61" aria-label="資料來源 61">[61]</a><a class="ref" href="#ref-62" aria-label="資料來源 62">[62]</a></p>
             <dl>
-              <div><dt>imec<span>端面耦合研究</span></dt><dd>高密度光互連要把許多光纖排在有限的晶片邊緣。imec 的 EC 研究討論如何調整模場、縮小通道間距，同時保留組裝時的對位空間。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a></dd></div>
-              <div><dt>台積電 COUPE<span>平台公開資料</span></dt><dd>台積電說明如何以 SoIC 整合電子晶片與光子晶片。要判斷某款光引擎用 GC 或 EC，還要看 PIC 與光纖的介面圖。年報中的平台說明未列出兩者的採用比重。<a class="ref" href="#ref-10" aria-label="資料來源 10">[10]</a></dd></div>
-              <div><dt>大立光<span>技術方向待確認</span></dt><dd>大立光的業務涵蓋光學鏡頭模組與光電零組件。微透鏡和精密對位在兩種設計中都用得到。要確認大立光的 FAU 是否以 GC 為主，還需公司說明產品的耦合方式和開發重點。<a class="ref" href="#ref-63" aria-label="資料來源 63">[63]</a></dd></div>
+              <div>
+                <dt>台積電 COUPE<span>GC 與 EC・封裝平台</span></dt>
+                <dd>台積電用 SoIC 整合電子晶片與光子晶片。據統一投顧整理，早期 COUPE 支援 GC 和 EC。高通道數的 EPIC-BOE 方案採用 GC，讓多排光纖陣列單元（FAU）能對準晶片表面的光口。<a class="ref" href="#ref-10" aria-label="資料來源 10">[10]</a><a class="ref" href="#ref-64" aria-label="資料來源 64">[64]</a></dd>
+              </div>
+              <div>
+                <dt>大立光<span>GC・光纖陣列</span></dt>
+                <dd>據花旗研究整理，大立光規劃的首個商用專案以搭配 GC 的單排光纖陣列（FA）為主。光柵做在光子晶片上。大立光則計畫將自製的 FA 與外購的稜鏡微透鏡陣列（PMLA）精密對位，組裝成 FAU。<a class="ref" href="#ref-65" aria-label="資料來源 65">[65]</a></dd>
+              </div>
+              <div>
+                <dt>康寧 Corning<span>EC・玻璃橋</span></dt>
+                <dd>統一投顧列舉的 Glass Bridge 方案採用 EC。光從晶片側邊進入玻璃內的波導，再傳到光纖。組裝時，玻璃波導的端面要對準晶片邊緣的光口。<a class="ref" href="#ref-64" aria-label="資料來源 64">[64]</a></dd>
+              </div>
+              <div>
+                <dt>imec<span>EC・端面耦合研究</span></dt>
+                <dd>晶片邊長有限，怎麼排進更多光纖？imec 研究如何調整模場、縮小通道間距，同時保留組裝所需的對位空間。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a></dd>
+              </div>
             </dl>
-            <a class="study-link" href="#optics-players">查看各家廠商的供應環節</a>
+            <p class="case-scope">以上依個別方案整理。研究報告描述的開發方向，無法用來推算各廠的量產占比或確認彼此的供貨關係。</p>
+            <div class="case-links" aria-label="耦合原理與供應鏈">
+              <a class="study-link" href="#gc-folded">看 GC 折轉光路</a>
+              <a class="study-link" href="#ec-edge">看 EC 端面對位</a>
+              <a class="study-link" href="#optics-players">查看廠商分工</a>
+            </div>
           </div>
         </details>
       </section>
     </section>
 
     <section id="ebo" class="wrap section" aria-labelledby="ebo-title">
-      <div class="section-head" id="ebo-why"><div><p class="eyebrow">EXPANDED BEAM OPTICS</p><h2 id="ebo-title">為什麼需要 EBO？</h2></div><p>大量插接光纖時，一粒灰塵就可能讓人重新檢查、清潔和插接。把接合面的光束放大，可以降低同一粒灰塵遮掉的功率比例。</p></div>
+      <div class="section-head" id="ebo-why"><div><p class="eyebrow">EXPANDED BEAM OPTICS</p><h2 id="ebo-title">為什麼需要 EBO？</h2></div><p>大量插接光纖時，一粒灰塵就可能讓人重新檢查、清潔和插接。把接合面的光束放大，可以降低同一粒灰塵遮掉的功率比例。<a class="study-link" href="#ebo-bench">操作接合面容差實驗</a></p></div>
       <aside class="surface ebo-installation" aria-labelledby="ebo-installation-title">
         <h3 id="ebo-installation-title">試裝案例省下約 85% 安裝時間</h3>
         <p>3M 的資料中心試裝案例把 EBO 的現場作業時間與原接頭流程比較。擴束接合面對微粒較不敏感，可減少因污染造成的重檢、重清與再插接。實際節省會隨接頭數、現場潔淨度及驗收流程變動。<a class="ref" href="#ref-51" aria-label="資料來源 51">[51]</a></p>
@@ -488,7 +515,7 @@
       <div class="subhead"><h3>哪些國際廠商已經開始採用？</h3></div>
       <div id="eboAdoption" class="adoption-grid"></div>
       <div class="subhead"><h3>光怎麼跨過接合面？</h3><p>兩張圖看的是同一個擴束原理。上圖把插芯剖開，看光如何折轉、擴束、跨過兩個插芯之間的空隙，再收回對側光纖。下方實驗把折轉光路攤成直線，讓你單獨調整灰塵、橫向偏移或傾角，比較擴束與物理接觸的透過功率。</p></div>
-      <div class="diagram-card surface ebo-cutaway optics-reference">
+      <div id="ebo-cutaway" class="diagram-card surface ebo-cutaway optics-reference">
         <div class="diagram-toolbar"><h3>插芯構造與折返光路</h3><div class="segments" id="cutawayModes" role="group" aria-label="接頭接合狀態"></div></div>
         <div id="cutawayDiagram" class="engineering-diagram reference-art"></div>
         <div id="cutawayDetail" class="diagram-information" aria-live="polite"></div>
@@ -512,27 +539,31 @@
     </section>
 
     <section id="architecture" class="wrap section" aria-labelledby="architecture-title">
-      <div class="section-head"><div><p class="eyebrow">SYSTEM ARCHITECTURE</p><h2 id="architecture-title">光引擎放在哪裡？</h2></div><p>切換架構，看電路走多遠，光纖從哪裡開始，以及工程取捨如何改變。</p></div>
+      <div class="section-head"><div><p class="eyebrow">SYSTEM ARCHITECTURE</p><h2 id="architecture-title">光引擎放在哪裡？</h2></div><p>切換架構，看看把光引擎移近交換晶片後，哪一段電路變短了。<a class="study-link" href="#scale">比較五個互連層級</a></p></div>
       <div class="surface arch-surface">
         <div id="archModes" class="segments" role="group" aria-label="光引擎架構"></div>
         <div id="archDiagram" class="arch-diagram" aria-hidden="true"></div>
+        <div class="diagram-key arch-key">
+          <span class="legend-item electric-key">電訊號</span><span class="legend-item light-key">資料光</span>
+          <span class="arch-note">光引擎把電訊號轉成資料光。線長僅示意相對距離。</span>
+        </div>
         <div id="archDetail" class="arch-detail" aria-live="polite"></div>
       </div>
-      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>從封裝內晶粒開始，往外依序看機櫃內的加速器互連、機櫃間的叢集網路、跨資料中心光網路，以及非地面鏈路。選一個層級，圖上會播放該層的資料走法。</p></div>
+      <div class="subhead" id="scale"><p class="eyebrow">AI INTERCONNECT DOMAINS</p><h3>從 Scale-In 到 Scale-Above</h3><p>哪一段需要用光？封裝內的短距離通常用電互連，跨機櫃、跨資料中心則常用光纖。最後一項 Scale-Above 延伸到衛星之間的雷射鏈路，光在自由空間傳播。</p></div>
       <div id="scaleAtlas" class="schematic-panel surface"></div>
     </section>
 
     <section id="industry" class="wrap section" aria-labelledby="industry-title">
-      <div class="section-head"><div><p class="eyebrow">MANUFACTURING &amp; SUPPLY CHAIN</p><h2 id="industry-title">從元件到量產。</h2></div><p>沿著交付流程，看每一站做什麼、怎麼驗證、以及公開資料能確認哪些合作。</p></div>
+      <div class="section-head"><div><p class="eyebrow">MANUFACTURING &amp; SUPPLY CHAIN</p><h2 id="industry-title">從元件到量產</h2></div><p>沿著交付流程，看每一站做什麼、怎麼驗證、以及公開資料能確認哪些合作。</p></div>
       <div id="chainTabs" class="chain-tabs" role="group" aria-label="供應鏈環節"></div>
       <div id="chainDetail" class="surface chain-detail" aria-live="polite"></div>
       <div id="industryNotes" class="technical-grid"></div>
-      <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示公開的產品、分工或技術階段。<a class="study-link" href="#coupling-cases">看 GC 與 EC 的廠商案例</a></p></div>
+      <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示產品、分工或技術階段，並附資料來源。<a class="study-link" href="#coupling-cases">看 GC 與 EC 的廠商案例</a></p></div>
       <div class="surface player-panel">
         <div id="playerFilters" class="segments" role="group" aria-label="按產業角色篩選"></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表">
           <table class="player-table" role="table">
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">玩家</th><th scope="col" role="columnheader">供應環節</th><th scope="col" role="columnheader">公開案例與可驗證進展</th><th scope="col" role="columnheader">階段</th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">玩家</th><th scope="col" role="columnheader">供應環節</th><th scope="col" role="columnheader">技術案例與進展</th><th scope="col" role="columnheader">階段</th></tr></thead>
             <tbody id="playerRows" role="rowgroup"></tbody>
           </table>
         </div>
@@ -540,7 +571,7 @@
       <article id="gseoCase" class="surface case-study"></article>
     </section>
     <section id="market" class="wrap section" aria-labelledby="market-title">
-      <div class="section-head"><div><p class="eyebrow">MARKET OUTLOOK</p><h2 id="market-title">市場到底有多大？</h2></div><p>切換 CPO 光引擎、CPO／NPO 合計和 EBO，對照年度、幣別、預估來源與採用假設。</p></div>
+      <div class="section-head"><div><p class="eyebrow">MARKET OUTLOOK</p><h2 id="market-title">市場到底有多大？</h2></div><p>先看預估涵蓋的是光引擎、近封裝光學，還是擴束接頭。三組數字有些範圍重疊，幣別和年份也不同，不能直接相加。</p></div>
       <div id="marketOverview" class="market-overview"></div>
       <div class="surface market-panel">
         <div class="diagram-toolbar"><div id="marketModes" class="segments" role="group" aria-label="選擇市場口徑"></div></div>
@@ -552,7 +583,7 @@
       <div class="section-head compact"><h2 id="sources-title">資料來源與術語</h2></div>
       <div class="reference-disclosures">
         <details id="sourceDisclosure">
-          <summary>資料來源與原文</summary>
+          <summary>資料來源與參考書目</summary>
           <div id="sourceList" class="reference-content source-list"></div>
         </details>
         <details>
