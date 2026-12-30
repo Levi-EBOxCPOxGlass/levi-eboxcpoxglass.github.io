@@ -17,8 +17,8 @@
   
   
   
-  <link rel="stylesheet" href="site-e52f9dbe374a.css">
-  <script defer src="site-f867c2f21747.js"></script>
+  <link rel="stylesheet" href="site-fd02e3b5d24c.css">
+  <script defer src="site-edba8ffdd215.js"></script>
 </head>
 <body>
   <header class="top">
@@ -436,7 +436,7 @@
             <div><dt>電訊號</dt><dd>沿金屬 RDL 與 TGV 走。用於高速電連接時，除了直流導通，還要驗證回流路徑、阻抗連續性和高頻插入損耗。</dd></div>
             <div><dt>資料光</dt><dd>沿玻璃光波導或光纖走。玻璃內可用離子交換改變局部折射率，形成引導光的波導。其驗收重點是傳播損耗、端面耦合與裝配對位。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a><a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-20" aria-label="資料來源 20">[20]</a></dd></div>
           </dl>
-          <p>這是光電共基板的研究構型。導覽裡的 Bailly 採用何種基板，現有引用的原廠資料未揭露。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a><a class="ref" href="#ref-38" aria-label="資料來源 38">[38]</a></p>
+          <p>康寧的光電共基板研究把電路和光波導放在同一片玻璃上，金屬化通孔負責導電，波導負責導光。<a class="ref" href="#ref-19" aria-label="資料來源 19">[19]</a></p>
         </section>
       </div>
       <div class="subhead" id="chip-coupling">
@@ -479,26 +479,25 @@
             <dl>
               <div>
                 <dt>台積電 COUPE<span>GC 與 EC・封裝平台</span></dt>
-                <dd>台積電用 SoIC 整合電子晶片與光子晶片。據統一投顧整理，早期 COUPE 支援 GC 和 EC。高通道數的 EPIC-BOE 方案採用 GC，讓多排光纖陣列單元（FAU）能對準晶片表面的光口。<a class="ref" href="#ref-10" aria-label="資料來源 10">[10]</a><a class="ref" href="#ref-64" aria-label="資料來源 64">[64]</a></dd>
+                <dd>台積電用 SoIC 整合電子晶片與光子晶片。早期 COUPE 支援 GC 和 EC。高通道數的 EPIC-BOE 方案採用 GC，讓多排光纖陣列單元（FAU）能對準晶片表面的光口。<a class="ref" href="#ref-10" aria-label="資料來源 10">[10]</a><a class="ref" href="#ref-64" aria-label="資料來源 64">[64]</a></dd>
               </div>
               <div>
                 <dt>大立光<span>GC・光纖陣列</span></dt>
-                <dd>據花旗研究整理，大立光規劃的首個商用專案以搭配 GC 的單排光纖陣列（FA）為主。光柵做在光子晶片上。大立光則計畫將自製的 FA 與外購的稜鏡微透鏡陣列（PMLA）精密對位，組裝成 FAU。<a class="ref" href="#ref-65" aria-label="資料來源 65">[65]</a></dd>
+                <dd>大立光規劃以單排光纖陣列（FA）對接晶片表面的光柵。組裝 FAU 時，計畫將自製的 FA 與外購的稜鏡微透鏡陣列（PMLA）精密對位，讓每一束光都落在對應的光口上。<a class="ref" href="#ref-65" aria-label="資料來源 65">[65]</a></dd>
               </div>
               <div>
                 <dt>康寧 Corning<span>EC・玻璃橋</span></dt>
-                <dd>統一投顧列舉的 Glass Bridge 方案採用 EC。光從晶片側邊進入玻璃內的波導，再傳到光纖。組裝時，玻璃波導的端面要對準晶片邊緣的光口。<a class="ref" href="#ref-64" aria-label="資料來源 64">[64]</a></dd>
+                <dd>康寧的 Glass Bridge 有採用 EC 的設計。光從晶片側邊進入玻璃內的波導，再傳到光纖。組裝時，玻璃波導的端面要對準晶片邊緣的光口。<a class="ref" href="#ref-64" aria-label="資料來源 64">[64]</a></dd>
               </div>
               <div>
                 <dt>imec<span>EC・端面耦合研究</span></dt>
                 <dd>晶片邊長有限，怎麼排進更多光纖？imec 研究如何調整模場、縮小通道間距，同時保留組裝所需的對位空間。<a class="ref" href="#ref-5" aria-label="資料來源 5">[5]</a></dd>
               </div>
             </dl>
-            <p class="case-scope">以上依個別方案整理。研究報告描述的開發方向，無法用來推算各廠的量產占比或確認彼此的供貨關係。</p>
             <div class="case-links" aria-label="耦合原理與供應鏈">
               <a class="study-link" href="#gc-folded">看 GC 折轉光路</a>
               <a class="study-link" href="#ec-edge">看 EC 端面對位</a>
-              <a class="study-link" href="#optics-players">查看廠商分工</a>
+              <a class="study-link" href="#stage-coupling">查看 FAU 與耦合供應商</a>
             </div>
           </div>
         </details>
@@ -512,7 +511,7 @@
         <p>3M 的資料中心試裝案例把 EBO 的現場作業時間與原接頭流程比較。擴束接合面對微粒較不敏感，可減少因污染造成的重檢、重清與再插接。實際節省會隨接頭數、現場潔淨度及驗收流程變動。<a class="ref" href="#ref-51" aria-label="資料來源 51">[51]</a></p>
       </aside>
       <div id="eboWhy" class="schematic-panel surface optics-reference"></div>
-      <div class="subhead"><h3>哪些國際廠商已經開始採用？</h3></div>
+      <div class="subhead"><h3>誰在導入擴束接頭？誰提供零件？</h3></div>
       <div id="eboAdoption" class="adoption-grid"></div>
       <div class="subhead"><h3>光怎麼跨過接合面？</h3><p>兩張圖看的是同一個擴束原理。上圖把插芯剖開，看光如何折轉、擴束、跨過兩個插芯之間的空隙，再收回對側光纖。下方實驗把折轉光路攤成直線，讓你單獨調整灰塵、橫向偏移或傾角，比較擴束與物理接觸的透過功率。</p></div>
       <div id="ebo-cutaway" class="diagram-card surface ebo-cutaway optics-reference">
@@ -554,21 +553,40 @@
     </section>
 
     <section id="industry" class="wrap section" aria-labelledby="industry-title">
-      <div class="section-head"><div><p class="eyebrow">MANUFACTURING &amp; SUPPLY CHAIN</p><h2 id="industry-title">從元件到量產</h2></div><p>沿著交付流程，看每一站做什麼、怎麼驗證、以及公開資料能確認哪些合作。</p></div>
-      <div id="chainTabs" class="chain-tabs" role="group" aria-label="供應鏈環節"></div>
-      <div id="chainDetail" class="surface chain-detail" aria-live="polite"></div>
-      <div id="industryNotes" class="technical-grid"></div>
-      <div class="subhead" id="optics-players"><h3>全球與台灣玩家</h3><p>可單看台灣公司，也可依角色找光收發元件、測試、晶片與封測、光纖耦合及接頭廠商。各列標示產品、分工或技術階段，並附資料來源。<a class="study-link" href="#coupling-cases">看 GC 與 EC 的廠商案例</a></p></div>
-      <div class="surface player-panel">
-        <div id="playerFilters" class="segments" role="group" aria-label="按產業角色篩選"></div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="產業玩家列表">
-          <table class="player-table" role="table">
-            <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">玩家</th><th scope="col" role="columnheader">供應環節</th><th scope="col" role="columnheader">技術案例與進展</th><th scope="col" role="columnheader">階段</th></tr></thead>
-            <tbody id="playerRows" role="rowgroup"></tbody>
-          </table>
-        </div>
+      <div class="section-head">
+        <div><p class="eyebrow">MANUFACTURING &amp; SUPPLY CHAIN</p><h2 id="industry-title">從元件到量產</h2></div>
+        <p>選一個供應鏈站點，看這一站交付什麼、怎麼驗證，以及各家供應商負責哪一部分。</p>
       </div>
-      <article id="gseoCase" class="surface case-study"></article>
+      <div id="optics-players">
+        <div id="chainTabs" class="chain-tabs" role="group" aria-label="選擇供應鏈站點"></div>
+        <div id="chainDetail" class="surface chain-detail"></div>
+        <section class="surface player-panel" aria-labelledby="supplierHeading">
+          <div class="supplier-header">
+            <h3 id="supplierHeading" aria-live="polite" aria-atomic="true"></h3>
+            <a id="stageLink" class="study-link"></a>
+          </div>
+          <div class="table-scroll">
+            <table class="player-table" role="table" aria-labelledby="supplierHeading">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">供應商</th>
+                  <th scope="col" role="columnheader">供應項目</th>
+                  <th scope="col" role="columnheader">技術與應用</th>
+                </tr>
+              </thead>
+              <tbody id="playerRows" role="rowgroup"></tbody>
+            </table>
+          </div>
+        </section>
+        <article id="gseoCase" class="surface case-study" hidden>
+          <h3>3M 與玉晶光如何合作開發 EBO 插芯？</h3>
+          <p>3M 與玉晶光合作開發擴束插芯，並為製造做準備。每個通道的光學面都要把光束送到對側，再聚焦進對應的纖芯。只要其中一個光學面的角度偏移，那一芯接收到的光功率就可能下降。<a class="ref" href="#ref-2" aria-label="資料來源 2">[2]</a></p>
+          <p><strong>如何驗證？</strong> 先量每一芯的插入損耗與回波損耗，再反覆插拔並重測。比較同一芯前後的數值，就能看出接頭重新定位時的穩定性。<a class="ref" href="#ref-1" aria-label="資料來源 1">[1]</a><a class="ref" href="#ref-14" aria-label="資料來源 14">[14]</a></p>
+          <a class="study-link" href="#ebo-cutaway">看插芯剖面與折返光路</a>
+        </article>
+        <div class="station-return"><a class="study-link" href="#optics-players">回到站點選單 ↑</a></div>
+      </div>
+      <div id="industryNotes" class="technical-grid"></div>
     </section>
     <section id="market" class="wrap section" aria-labelledby="market-title">
       <div class="section-head"><div><p class="eyebrow">MARKET OUTLOOK</p><h2 id="market-title">市場到底有多大？</h2></div><p>先看預估涵蓋的是光引擎、近封裝光學，還是擴束接頭。三組數字有些範圍重疊，幣別和年份也不同，不能直接相加。</p></div>
